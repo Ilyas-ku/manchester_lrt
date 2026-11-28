@@ -14,52 +14,104 @@
     "Manchester": {
       "population": 551924,
       "within_catchment": 228397,
-      "share": 0.414
+      "share": 0.414,
+      "jobs": 460710,
+      "jobs_within_catchment": 312297,
+      "jobs_share": 0.678
     },
     "Trafford": {
       "population": 235016,
       "within_catchment": 79825,
-      "share": 0.34
+      "share": 0.34,
+      "jobs": 166450,
+      "jobs_within_catchment": 106459,
+      "jobs_share": 0.64
     },
     "Oldham": {
       "population": 242115,
       "within_catchment": 68134,
-      "share": 0.281
+      "share": 0.281,
+      "jobs": 93060,
+      "jobs_within_catchment": 35395,
+      "jobs_share": 0.38
     },
     "Bury": {
       "population": 193897,
       "within_catchment": 44744,
-      "share": 0.231
+      "share": 0.231,
+      "jobs": 75470,
+      "jobs_within_catchment": 23278,
+      "jobs_share": 0.308
     },
     "Salford": {
       "population": 269933,
       "within_catchment": 43884,
-      "share": 0.163
+      "share": 0.163,
+      "jobs": 174750,
+      "jobs_within_catchment": 83812,
+      "jobs_share": 0.48
     },
     "Tameside": {
       "population": 231105,
       "within_catchment": 36468,
-      "share": 0.158
+      "share": 0.158,
+      "jobs": 71190,
+      "jobs_within_catchment": 16472,
+      "jobs_share": 0.231
     },
     "Rochdale": {
       "population": 223773,
       "within_catchment": 34671,
-      "share": 0.155
+      "share": 0.155,
+      "jobs": 88505,
+      "jobs_within_catchment": 22607,
+      "jobs_share": 0.255
     },
     "Stockport": {
       "population": 294743,
       "within_catchment": 2609,
-      "share": 0.009
+      "share": 0.009,
+      "jobs": 138955,
+      "jobs_within_catchment": 2134,
+      "jobs_share": 0.015
     },
     "Bolton": {
       "population": 295971,
       "within_catchment": 0,
-      "share": 0.0
+      "share": 0.0,
+      "jobs": 119245,
+      "jobs_within_catchment": 0,
+      "jobs_share": 0.0
     },
     "Wigan": {
       "population": 329317,
       "within_catchment": 0,
-      "share": 0.0
+      "share": 0.0,
+      "jobs": 111045,
+      "jobs_within_catchment": 0,
+      "jobs_share": 0.0
+    }
+  },
+  "jobs": {
+    "source": "BRES 2024, employment (employees + working owners), LSOA 2021",
+    "total": 1499380,
+    "within_catchment": 602457,
+    "share_within_catchment": 0.402
+  },
+  "retail": {
+    "source": "OpenStreetMap",
+    "retail_area_min_ha": 2,
+    "counts": {
+      "mall": 38,
+      "department_store": 39,
+      "supermarket": 430,
+      "retail_areas": 163
+    },
+    "share_within_catchment": {
+      "mall": 0.5,
+      "department_store": 0.59,
+      "supermarket": 0.288,
+      "retail_areas": 0.374
     }
   }
 }

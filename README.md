@@ -12,6 +12,7 @@ Bury, Rochdale, Oldham, Ashton, Eccles, Trafford Centre, Altrincham, Airport, Ea
 - `output/1_metrolink_network.png` — схема сети.
 - `output/2_population_density.png` — плотность населения.
 - `output/3_density_with_metrolink.png` — плотность + Metrolink + зона 800 м.
+- `output/4_jobs_retail_with_metrolink.png` — плотность рабочих мест, торговые объекты + Metrolink.
 - `data/processed/stats.json` — охват населения 800-метровой зоной (всего и по боро).
 
 ## Данные
@@ -19,6 +20,10 @@ Bury, Rochdale, Oldham, Ashton, Eccles, Trafford Centre, Altrincham, Airport, Ea
 - Население и плотность: ONS Census 2021, TS001 и TS006 (Nomis), уровень Output Area 2021
   (8 966 участков в Большом Манчестере, медиана 307 жителей). Это самый мелкий уровень, на котором
   перепись публикует численность населения.
+- Рабочие места: ONS Business Register and Employment Survey (BRES) 2024, employment (наёмные работники +
+  работающие владельцы), LSOA 2021, Nomis NM_189_1. Внутри LSOA считаются равномерно распределёнными.
+- Торговля: OpenStreetMap — shop=mall, department_store, supermarket; landuse=retail площадью ≥ 2 га.
+  Полнота и единообразие разметки OSM не гарантированы.
 - Границы OA 2021: ONS, generalised clipped (BGC, 20 м). Для веб-карты дополнительно упрощены на 4 м.
 - Охват 800-метровой зоной: население OA берётся пропорционально доле его площади внутри зоны
   (внутри OA население считается равномерным). Проверка по центроидам OA даёт почти тот же результат.

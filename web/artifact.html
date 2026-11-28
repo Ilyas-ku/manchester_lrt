@@ -8,16 +8,19 @@
 :root{
   --bg:#f4f3f6; --panel:#ffffff; --fg:#1d1a24; --muted:#6b6577; --rule:#e2dfe8;
   --land:#ebe9ef; --border:#3a3542; --accent:#8a1048; --catch:#123c7a;
+  --jobs:#1f5fbf; --retail:#f59a23; --retail-edge:#7a3d00;
   --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
-  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}}
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff;
+  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
-  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff;
+  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
 .app{display:grid;grid-template-columns:360px 1fr;height:100%}
@@ -38,6 +41,17 @@ h2{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing
 .sw{width:22px;height:5px;border-radius:3px;flex:none}
 .swd{width:22px;height:0;border-top:2px dashed var(--catch);flex:none}
 .lines label{font-size:13px}
+.layers .sub2{margin:8px 0 2px;color:var(--muted);font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin:0 6px 0 6px}
+.dot.jobs{background:color-mix(in srgb,var(--jobs) 35%,transparent);border:1.5px solid var(--jobs)}
+.dot.sm{width:7px;height:7px;margin:0 7.5px;background:var(--retail);border:1px solid var(--retail-edge)}
+.dia{width:9px;height:9px;flex:none;margin:0 6.5px;background:var(--retail);border:1px solid var(--retail-edge);transform:rotate(45deg)}
+.area{width:16px;height:11px;flex:none;margin:0 3px;background:color-mix(in srgb,var(--retail) 60%,transparent);border:1px solid var(--retail-edge)}
+.mk i{display:block;width:100%;height:100%;box-sizing:border-box;background:var(--retail);border:1.5px solid var(--retail-edge)}
+.mk i.mall{transform:rotate(45deg) scale(.8)}
+th{font-weight:500;color:var(--muted);font-size:11.5px;text-align:right;padding:0 0 4px}
+th:first-child{text-align:left}
+.bar.j i{background:var(--jobs)}
 .ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
 .ramp i{flex:1}
 .ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:3px}
@@ -70,8 +84,8 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
 <div class="app">
   <aside>
     <header>
-      <h1>Metrolink и плотность населения Большого Манчестера</h1>
-      <p class="sub">Все 99 остановок и 9 маршрутов лёгкого метро, наложенные на плотность населения по переписи 2021 года на уровне Output Areas: 8&nbsp;966 участков примерно по 300 жителей, 10 боро.</p>
+      <h1>Metrolink, население, рабочие места и торговля Большого Манчестера</h1>
+      <p class="sub">Все 99 остановок и 9 маршрутов лёгкого метро поверх плотности населения (перепись 2021, 8&nbsp;966 участков Output Area по ~300 жителей) или плотности рабочих мест (BRES 2024, 1&nbsp;702 района LSOA), с торговыми центрами, универмагами, супермаркетами и торговыми зонами.</p>
     </header>
 
     <section>
@@ -81,7 +95,15 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
 
     <section class="layers">
       <h2>Слои</h2>
-      <label><input type="checkbox" id="l-dens" checked> Плотность населения</label>
+      <p class="sub2">Фон</p>
+      <label><input type="radio" name="base" id="b-pop" checked> Плотность населения</label>
+      <label><input type="radio" name="base" id="b-jobs"> Плотность рабочих мест</label>
+      <label><input type="radio" name="base" id="b-none"> Без фона</label>
+      <p class="sub2">Поверх</p>
+      <label><input type="checkbox" id="l-jobs"><span class="dot jobs"></span> Рабочие места (кружки, районы от 500)</label>
+      <label><input type="checkbox" id="l-ret-areas" checked><span class="area"></span> Торговые зоны и ритейл-парки ≥ 2 га</label>
+      <label><input type="checkbox" id="l-malls" checked><span class="dia"></span> Торговые центры и универмаги</label>
+      <label><input type="checkbox" id="l-super" checked><span class="dot sm"></span> Супермаркеты</label>
       <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> Зона 800 м от остановок</label>
       <label><input type="checkbox" id="l-stops" checked> Остановки</label>
       <label><input type="checkbox" id="l-labels" checked> Названия остановок</label>
@@ -93,35 +115,43 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
     </section>
 
     <section>
-      <h2>Жителей на км²</h2>
+      <h2 id="ramp-title">Жителей на км²</h2>
       <div class="ramp" id="ramp"></div>
       <div class="ticks" id="ticks"></div>
     </section>
 
     <section>
-      <h2>Доля жителей в 800 м от остановки, по боро</h2>
+      <h2>Доля в 800 м от остановки, по боро</h2>
       <table id="boro"></table>
     </section>
 
-    <p class="note">Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006, уровень Output Area; границы OA 2021 (обобщение 20 м, BGC) — ONS. Охват посчитан по доле площади каждого OA внутри 800-метровых кругов вокруг остановок; проверка по центроидам OA даёт почти то же число.</p>
+    <p class="note">Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006, уровень Output Area; границы OA 2021 (обобщение 20 м, BGC) — ONS. Охват посчитан по доле площади каждого OA внутри 800-метровых кругов вокруг остановок; проверка по центроидам OA даёт почти то же число. Рабочие места — ONS BRES 2024 (наёмные работники и работающие владельцы) по LSOA; внутри района считаются равномерно распределёнными, поэтому охват рабочих мест — оценка. Торговые объекты — OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 га); полнота разметки OSM неравномерна.</p>
   </aside>
   <div id="map" role="region" aria-label="Карта"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const STATS = {"stops": 99, "lines": 9, "areal_unit": "Census 2021 Output Area", "areal_units": 8966, "gm_population_2021": 2867794, "catchment_radius_m": 800, "population_within_catchment": 538737, "share_within_catchment": 0.188, "population_oa_centroid_in_catchment": 536901, "density_inside_catchment": 4355, "density_gm_overall": 2247, "by_borough": {"Manchester": {"population": 551924, "within_catchment": 228397, "share": 0.414}, "Trafford": {"population": 235016, "within_catchment": 79825, "share": 0.34}, "Oldham": {"population": 242115, "within_catchment": 68134, "share": 0.281}, "Bury": {"population": 193897, "within_catchment": 44744, "share": 0.231}, "Salford": {"population": 269933, "within_catchment": 43884, "share": 0.163}, "Tameside": {"population": 231105, "within_catchment": 36468, "share": 0.158}, "Rochdale": {"population": 223773, "within_catchment": 34671, "share": 0.155}, "Stockport": {"population": 294743, "within_catchment": 2609, "share": 0.009}, "Bolton": {"population": 295971, "within_catchment": 0, "share": 0.0}, "Wigan": {"population": 329317, "within_catchment": 0, "share": 0.0}}};
+const STATS = {"stops": 99, "lines": 9, "areal_unit": "Census 2021 Output Area", "areal_units": 8966, "gm_population_2021": 2867794, "catchment_radius_m": 800, "population_within_catchment": 538737, "share_within_catchment": 0.188, "population_oa_centroid_in_catchment": 536901, "density_inside_catchment": 4355, "density_gm_overall": 2247, "by_borough": {"Manchester": {"population": 551924, "within_catchment": 228397, "share": 0.414, "jobs": 460710, "jobs_within_catchment": 312297, "jobs_share": 0.678}, "Trafford": {"population": 235016, "within_catchment": 79825, "share": 0.34, "jobs": 166450, "jobs_within_catchment": 106459, "jobs_share": 0.64}, "Oldham": {"population": 242115, "within_catchment": 68134, "share": 0.281, "jobs": 93060, "jobs_within_catchment": 35395, "jobs_share": 0.38}, "Bury": {"population": 193897, "within_catchment": 44744, "share": 0.231, "jobs": 75470, "jobs_within_catchment": 23278, "jobs_share": 0.308}, "Salford": {"population": 269933, "within_catchment": 43884, "share": 0.163, "jobs": 174750, "jobs_within_catchment": 83812, "jobs_share": 0.48}, "Tameside": {"population": 231105, "within_catchment": 36468, "share": 0.158, "jobs": 71190, "jobs_within_catchment": 16472, "jobs_share": 0.231}, "Rochdale": {"population": 223773, "within_catchment": 34671, "share": 0.155, "jobs": 88505, "jobs_within_catchment": 22607, "jobs_share": 0.255}, "Stockport": {"population": 294743, "within_catchment": 2609, "share": 0.009, "jobs": 138955, "jobs_within_catchment": 2134, "jobs_share": 0.015}, "Bolton": {"population": 295971, "within_catchment": 0, "share": 0.0, "jobs": 119245, "jobs_within_catchment": 0, "jobs_share": 0.0}, "Wigan": {"population": 329317, "within_catchment": 0, "share": 0.0, "jobs": 111045, "jobs_within_catchment": 0, "jobs_share": 0.0}}, "jobs": {"source": "BRES 2024, employment (employees + working owners), LSOA 2021", "total": 1499380, "within_catchment": 602457, "share_within_catchment": 0.402}, "retail": {"source": "OpenStreetMap", "retail_area_min_ha": 2, "counts": {"mall": 38, "department_store": 39, "supermarket": 430, "retail_areas": 163}, "share_within_catchment": {"mall": 0.5, "department_store": 0.59, "supermarket": 0.288, "retail_areas": 0.374}}};
 const BINS = [0,1000,2500,4000,5500,7500,10000,15000,25000];
 const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#980043","#67001f"];
 const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf","#ffd6e6"];
+const JBINS = [0,250,500,1000,2500,5000,10000,25000];
+const JRAMP_LIGHT = ["#f7fcf0","#e0f3db","#ccebc5","#a8ddb5","#7bccc4","#4eb3d3","#2b8cbe","#08589e"];
+const JRAMP_DARK  = ["#131c22","#14293a","#163a4f","#174e66","#17657e","#1d7f98","#3a9fbb","#7cc6e0"];
 const fmt = n => n.toLocaleString("ru-RU");
 const isDark = () => {
   const t = document.documentElement.getAttribute("data-theme");
   return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 };
 const ramp = () => isDark() ? RAMP_DARK : RAMP_LIGHT;
+const jramp = () => isDark() ? JRAMP_DARK : JRAMP_LIGHT;
+let baseMode = "pop";
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const binOf = d => { let i = 0; while (i < BINS.length - 1 && d >= BINS[i + 1]) i++; return i; };
+const binIn = (bins, d) => { let i = 0; while (i < bins.length - 1 && d >= bins[i + 1]) i++; return i; };
+const binOf = d => binIn(BINS, d);
+const RET = STATS.retail, J = STATS.jobs;
+const KIND_NAME = { mall: "Торговый центр", department_store: "Универмаг", supermarket: "Супермаркет" };
 
 // ---- panel ----
 document.getElementById("kpis").innerHTML = [
@@ -131,31 +161,45 @@ document.getElementById("kpis").innerHTML = [
   [fmt(Math.round(STATS.population_within_catchment / 1000)) + " тыс.", "из " + fmt(Math.round(STATS.gm_population_2021 / 1000)) + " тыс."],
   [fmt(STATS.density_inside_catchment), "чел/км² внутри зон 800 м"],
   [fmt(STATS.density_gm_overall), "чел/км² в среднем по региону"],
+  [Math.round(J.share_within_catchment * 100) + "%", "рабочих мест в 800 м от остановки (" + fmt(Math.round(J.within_catchment / 1000)) + " тыс. из " + fmt(Math.round(J.total / 1000)) + " тыс.)", true],
+  [Math.round((RET.counts.mall * RET.share_within_catchment.mall + RET.counts.department_store * RET.share_within_catchment.department_store) / (RET.counts.mall + RET.counts.department_store) * 100) + "%",
+   "торговых центров и универмагов в 800 м от остановки"],
+  [Math.round(RET.share_within_catchment.supermarket * 100) + "%", "супермаркетов в 800 м от остановки"],
+  [Math.round(RET.share_within_catchment.retail_areas * 100) + "%", "торговых зон ≥ 2 га касаются зоны 800 м"],
 ].map(([v, l, hl]) => `<div class="kpi${hl ? " hl" : ""}"><b>${v}</b><span>${l}</span></div>`).join("");
 
-document.getElementById("boro").innerHTML = Object.entries(STATS.by_borough).map(([b, r]) =>
-  `<tr><td>${b}<div class="bar"><i style="width:${(r.share * 100).toFixed(1)}%"></i></div></td>
-   <td class="n">${Math.round(r.share * 100)}%</td><td class="n">${fmt(Math.round(r.within_catchment / 1000))} / ${fmt(Math.round(r.population / 1000))} тыс.</td></tr>`).join("");
+document.getElementById("boro").innerHTML = `<tr><th>Боро</th><th>жители</th><th>рабочие места</th></tr>` +
+  Object.entries(STATS.by_borough).map(([b, r]) =>
+  `<tr><td>${b}<div class="bar"><i style="width:${(r.share * 100).toFixed(1)}%"></i></div>
+   <div class="bar j"><i style="width:${(r.jobs_share * 100).toFixed(1)}%"></i></div></td>
+   <td class="n">${Math.round(r.share * 100)}%</td><td class="n">${Math.round(r.jobs_share * 100)}%</td></tr>`).join("");
 
 function drawRamp() {
-  document.getElementById("ramp").innerHTML = ramp().map(c => `<i style="background:${c}"></i>`).join("");
-  document.getElementById("ticks").innerHTML = BINS.map(b => `<span>${b >= 1000 ? b / 1000 + "k" : b}</span>`).join("") + "<span>+</span>";
+  const jobs = baseMode === "jobs", bins = jobs ? JBINS : BINS;
+  document.getElementById("ramp-title").textContent = jobs ? "Рабочих мест на км²" : "Жителей на км²";
+  document.getElementById("ramp").innerHTML = (jobs ? jramp() : ramp()).map(c => `<i style="background:${c}"></i>`).join("");
+  document.getElementById("ticks").innerHTML = bins.map(b => `<span>${b >= 1000 ? b / 1000 + "k" : b}</span>`).join("") + "<span>+</span>";
+  document.getElementById("ramp").parentElement.hidden = baseMode === "none";
 }
 drawRamp();
 
 // ---- map ----
 const map = L.map("map", { preferCanvas: true, zoomSnap: 0.25, minZoom: 9, maxZoom: 16, attributionControl: true })
   .setView([53.49, -2.25], 10.5);
-map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors · ONS Census 2021");
+map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors · ONS Census 2021, BRES 2024");
 map.createPane("lines"); map.getPane("lines").style.zIndex = 450;
 map.createPane("stops"); map.getPane("stops").style.zIndex = 460;
+map.createPane("jobs"); map.getPane("jobs").style.zIndex = 420;
+map.createPane("retail"); map.getPane("retail").style.zIndex = 430;
+map.createPane("shops"); map.getPane("shops").style.zIndex = 455;
 
 const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
 const get = p => fetch(p).then(r => r.json());
 Promise.all([
   get("data/gm_oa_density.geojson"), get("data/metrolink_lines.geojson"),
   get("data/metrolink_stops.geojson"), get("data/catchment_800m.geojson"),
-]).then(([lsoa, lines, stops, catchment]) => {
+  get("data/gm_lsoa_jobs.geojson"), get("data/retail_points.geojson"), get("data/retail_areas.geojson"),
+]).then(([lsoa, lines, stops, catchment, jobs, shops, retailAreas]) => {
   const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
     color: css("--bg"), weight: 0.3 });
   const dens = L.geoJSON(lsoa, { style: densStyle,
@@ -164,6 +208,41 @@ Promise.all([
       return `<b>${p.OA21CD}</b> · ${p.LSOA21NM}<br>${fmt(Math.round(p.density_per_km2))} чел/км²<br>${fmt(p.population)} жителей` +
         (p.share_in_catchment > 0 ? `<br>${Math.round(p.share_in_catchment * 100)}% площади в 800 м от остановки` : "");
     }, { sticky: true }) }).addTo(map);
+
+  // jobs: density choropleth (alternative base) and proportional circles
+  const jobsStyle = f => ({ fillColor: jramp()[binIn(JBINS, f.properties.jobs_per_km2)], fillOpacity: 0.92,
+    color: css("--bg"), weight: 0.3 });
+  const jobsTip = p => `<b>${p.LSOA21NM}</b><br>${fmt(p.employment)} рабочих мест<br>${fmt(p.jobs_per_km2)} на км²`;
+  const jobsBase = L.geoJSON(jobs, { style: jobsStyle,
+    onEachFeature: (f, l) => l.bindTooltip(jobsTip(f.properties), { sticky: true }) });
+  const jobsDotStyle = () => ({ color: css("--jobs"), weight: 1, fillColor: css("--jobs"), fillOpacity: 0.3, pane: "jobs" });
+  const jobsDots = L.layerGroup(jobs.features.filter(f => f.properties.employment >= 500).map(f =>
+    L.circleMarker([f.properties.cy, f.properties.cx], { radius: Math.max(1.5, Math.sqrt(f.properties.employment) / 9), ...jobsDotStyle() })
+      .bindTooltip(jobsTip(f.properties))));
+  const setBase = mode => {
+    baseMode = mode;
+    [dens, jobsBase].forEach(l => map.removeLayer(l));
+    if (mode === "pop") dens.addTo(map);
+    if (mode === "jobs") jobsBase.addTo(map);
+    drawRamp();
+  };
+  ["pop", "jobs", "none"].forEach(m => document.getElementById("b-" + m).addEventListener("change", () => setBase(m)));
+
+  // retail
+  const retailStyle = () => ({ color: css("--retail-edge"), weight: 1, fillColor: css("--retail"), fillOpacity: 0.6, pane: "retail" });
+  const retailLayer = L.geoJSON(retailAreas, { pane: "retail", style: retailStyle,
+    onEachFeature: (f, l) => l.bindTooltip(`<b>${f.properties.name || "Торговая зона"}</b><br>${f.properties.area_ha} га`, { sticky: true }) }).addTo(map);
+  const shopTip = p => `<b>${p.name || KIND_NAME[p.kind]}</b><br>${KIND_NAME[p.kind]}` + (p.near_stop ? "<br>в 800 м от остановки" : "");
+  const big = shops.features.filter(f => f.properties.kind !== "supermarket");
+  const mallLayer = L.layerGroup(big.map(f => {
+    const mall = f.properties.kind === "mall", s = mall ? 15 : 10;
+    return L.marker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { pane: "shops",
+      icon: L.divIcon({ className: "mk", iconSize: [s, s], html: `<i class="${mall ? "mall" : "dept"}"></i>` }) })
+      .bindTooltip(shopTip(f.properties));
+  })).addTo(map);
+  const superStyle = () => ({ radius: 3.2, color: css("--retail-edge"), weight: 1, fillColor: css("--retail"), fillOpacity: 1, pane: "shops" });
+  const superLayer = L.layerGroup(shops.features.filter(f => f.properties.kind === "supermarket").map(f =>
+    L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], superStyle()).bindTooltip(shopTip(f.properties)))).addTo(map);
 
   const catchStyle = () => ({ color: css("--catch"), weight: 1.4, dashArray: "4 3", fill: true,
     fillColor: css("--catch"), fillOpacity: 0.06, interactive: false });
@@ -203,7 +282,8 @@ Promise.all([
 
   const bind = (id, layer) => document.getElementById(id).addEventListener("change", e =>
     e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
-  bind("l-dens", dens); bind("l-catch", catchLayer); bind("l-stops", stopLayer);
+  bind("l-catch", catchLayer); bind("l-stops", stopLayer);
+  bind("l-jobs", jobsDots); bind("l-ret-areas", retailLayer); bind("l-malls", mallLayer); bind("l-super", superLayer);
   document.getElementById("l-labels").addEventListener("change", syncLabels);
 
   map.fitBounds(dens.getBounds(), { padding: [10, 10] });
@@ -213,6 +293,10 @@ Promise.all([
   const restyle = () => {
     drawRamp();
     dens.setStyle(densStyle);
+    jobsBase.setStyle(jobsStyle);
+    jobsDots.eachLayer(l => l.setStyle(jobsDotStyle()));
+    retailLayer.setStyle(retailStyle());
+    superLayer.eachLayer(l => l.setStyle(superStyle()));
     catchLayer.setStyle(catchStyle());
     lineGroups.forEach(g => g._halo.setStyle({ color: css("--panel") }));
     stopLayer.setStyle({ color: css("--fg"), fillColor: css("--panel") });
