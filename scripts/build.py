@@ -3,8 +3,9 @@
 Inputs (data/raw):
   routes.json   OSM route relations of Manchester Metrolink (Overpass, out geom)
   stops.json    OSM railway=tram_stop nodes in Greater Manchester
-  gm_lsoa_2021_bsc.geojson   ONS LSOA 2021 boundaries (super generalised), GM only
-  gm_census2021_lsoa.csv     Census 2021 TS001 population + TS006 density, GM LSOAs
+  gm_oa_2021_bgc.geojson     ONS Output Area 2021 boundaries (generalised 20 m, clipped), GM only
+  gm_census2021_oa.csv       Census 2021 TS001 population + TS006 density, GM Output Areas
+  gm_census2021_lsoa.csv     same at LSOA level (only used to compare the catchment estimate)
 
 Outputs:
   data/processed/*.geojson, data/processed/stats.json, output/*.png
@@ -74,32 +75,37 @@ stops["lines"] = [
     "; ".join(lines.line[lines_bng.distance(p) < 60]) for p in stops_bng.geometry
 ]
 
-# ---------- Population density ----------
-lsoa = gpd.read_file(RAW / "gm_lsoa_2021_bsc.geojson")
-census = pd.read_csv(RAW / "gm_census2021_lsoa.csv")
-lsoa = lsoa.merge(census[["LSOA21CD", "population", "density_per_km2"]], on="LSOA21CD")
-lsoa["borough"] = lsoa.LSOA21NM.str.rsplit(" ", n=1).str[0]
-lsoa_bng = lsoa.to_crs(BNG)
+# ---------- Population density (Census 2021 Output Areas, ~300 residents each) ----------
+areas = gpd.read_file(RAW / "gm_oa_2021_bgc.geojson")
+census = pd.read_csv(RAW / "gm_census2021_oa.csv")
+areas = areas.merge(census, on="OA21CD", validate="1:1")
+areas["borough"] = areas.LSOA21NM.str.rsplit(" ", n=1).str[0]
+areas_bng = areas.to_crs(BNG)
 
-# ---------- Catchment stats (area-weighted) ----------
+# ---------- Catchment stats (area-weighted within each OA) ----------
 catch = stops_bng.buffer(CATCH_M).union_all()
-inter = lsoa_bng.geometry.intersection(catch).area / lsoa_bng.geometry.area
-lsoa["share_in_catchment"] = inter.round(3)
-lsoa_bng["pop_in"] = lsoa_bng.population * inter
-gm_pop = int(lsoa.population.sum())
-in_pop = int(lsoa_bng.pop_in.sum())
-by_b = lsoa_bng.groupby("borough").agg(population=("population", "sum"), pop_in=("pop_in", "sum"))
+inter_area = areas_bng.geometry.intersection(catch).area
+inter = inter_area / areas_bng.geometry.area
+areas["share_in_catchment"] = inter.round(3)
+areas_bng["pop_in"] = areas_bng.population * inter
+gm_pop = int(areas.population.sum())
+in_pop = int(areas_bng.pop_in.sum())
+by_b = areas_bng.groupby("borough").agg(population=("population", "sum"), pop_in=("pop_in", "sum"))
 by_b["share"] = (by_b.pop_in / by_b.population).round(3)
-dens_mean_in = float(lsoa_bng.pop_in.sum() / (lsoa_bng.geometry.intersection(catch).area.sum() / 1e6))
+# OAs whose centroid lies inside the catchment (no area weighting) - a cross-check
+cen_in = int(areas_bng.population[areas_bng.geometry.centroid.within(catch)].sum())
 stats = {
     "stops": len(stops),
     "lines": len(lines),
+    "areal_unit": "Census 2021 Output Area",
+    "areal_units": len(areas),
     "gm_population_2021": gm_pop,
     "catchment_radius_m": CATCH_M,
     "population_within_catchment": in_pop,
     "share_within_catchment": round(in_pop / gm_pop, 3),
-    "density_inside_catchment": round(dens_mean_in),
-    "density_gm_overall": round(gm_pop / (lsoa_bng.geometry.area.sum() / 1e6)),
+    "population_oa_centroid_in_catchment": cen_in,
+    "density_inside_catchment": round(in_pop / (inter_area.sum() / 1e6)),
+    "density_gm_overall": round(gm_pop / (areas_bng.geometry.area.sum() / 1e6)),
     "by_borough": {
         b: {"population": int(r.population), "within_catchment": int(r.pop_in), "share": float(r.share)}
         for b, r in by_b.sort_values("share", ascending=False).iterrows()
@@ -109,21 +115,24 @@ json.dump(stats, open(PROC / "stats.json", "w"), indent=2, ensure_ascii=False)
 
 # ---------- Export GeoJSON ----------
 def dump(gdf, name, prec):
+    """Compact GeoJSON (no whitespace, rounded coordinates) to keep the web layers small."""
+    from shapely import set_precision
     g = gdf.copy()
-    g["geometry"] = g.geometry.simplify(0) if prec is None else g.geometry
-    g.to_file(PROC / name, driver="GeoJSON", COORDINATE_PRECISION=prec or 6)
+    g["geometry"] = set_precision(g.geometry.values, 10 ** -prec)
+    (PROC / name).write_text(g.to_json(drop_id=True, separators=(",", ":"), ensure_ascii=False))
 
 dump(lines, "metrolink_lines.geojson", 5)
 dump(stops, "metrolink_stops.geojson", 5)
-dump(lsoa[["LSOA21CD", "LSOA21NM", "borough", "population", "density_per_km2",
-           "share_in_catchment", "geometry"]], "gm_lsoa_density.geojson", 5)
+web_areas = areas[["OA21CD", "LSOA21NM", "population", "density_per_km2", "share_in_catchment"]].copy()
+web_areas["geometry"] = areas_bng.geometry.simplify(4).to_crs(4326).values  # 4 m: invisible at map scales
+dump(gpd.GeoDataFrame(web_areas, crs=4326), "gm_oa_density.geojson", 5)
 dump(gpd.GeoDataFrame(geometry=[catch], crs=BNG).to_crs(4326), "catchment_800m.geojson", 5)
 
 # ---------- Static maps ----------
-BINS = [0, 1000, 2500, 4000, 5500, 7000, 9000, 12000, 1e9]
-COLS = ["#f7f4f9", "#e7e1ef", "#d4b9da", "#c994c7", "#df65b0", "#e7298a", "#ce1256", "#91003f"]
+BINS = [0, 1000, 2500, 4000, 5500, 7500, 10000, 15000, 25000, 1e9]
+COLS = ["#f7f4f9", "#e7e1ef", "#d4b9da", "#c994c7", "#df65b0", "#e7298a", "#ce1256", "#980043", "#67001f"]
 cmap, norm = ListedColormap(COLS), BoundaryNorm(BINS, len(COLS))
-boroughs = lsoa_bng.dissolve("borough")
+boroughs = areas_bng.dissolve("borough")
 
 
 def base(ax, title):
@@ -157,7 +166,7 @@ def legend_lines(ax):
 def density_legend(fig, ax):
     import matplotlib as mpl
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, shrink=0.45, pad=0.01,
-                      ticks=BINS[1:-1], spacing="uniform", label="жителей на км² (перепись 2021, LSOA)")
+                      ticks=BINS[1:-1], spacing="uniform", label="жителей на км² (перепись 2021, Output Areas)")
     cb.ax.tick_params(labelsize=8)
 
 
@@ -191,16 +200,16 @@ plt.close(fig)
 
 # 2. density only
 fig, ax = plt.subplots(figsize=(12, 12))
-lsoa_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
+areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
 boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
 density_legend(fig, ax)
-base(ax, "Большой Манчестер — плотность населения (Census 2021, LSOA)")
+base(ax, "Большой Манчестер — плотность населения (Census 2021, Output Areas)")
 fig.savefig(OUT / "2_population_density.png", dpi=200, bbox_inches="tight")
 plt.close(fig)
 
 # 3. combined
 fig, ax = plt.subplots(figsize=(12, 12))
-lsoa_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
+areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
 boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
 gpd.GeoSeries([catch], crs=BNG).boundary.plot(ax=ax, color="#0a2a5e", linewidth=0.9, linestyle="--", zorder=3)
 draw_net(ax)

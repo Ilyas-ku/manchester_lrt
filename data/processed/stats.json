@@ -1,60 +1,63 @@
 {
   "stops": 99,
   "lines": 9,
-  "gm_population_2021": 2867719,
+  "areal_unit": "Census 2021 Output Area",
+  "areal_units": 8966,
+  "gm_population_2021": 2867794,
   "catchment_radius_m": 800,
-  "population_within_catchment": 532358,
-  "share_within_catchment": 0.186,
-  "density_inside_catchment": 4304,
-  "density_gm_overall": 2248,
+  "population_within_catchment": 538737,
+  "share_within_catchment": 0.188,
+  "population_oa_centroid_in_catchment": 536901,
+  "density_inside_catchment": 4355,
+  "density_gm_overall": 2247,
   "by_borough": {
     "Manchester": {
-      "population": 551919,
-      "within_catchment": 224327,
-      "share": 0.406
+      "population": 551924,
+      "within_catchment": 228397,
+      "share": 0.414
     },
     "Trafford": {
-      "population": 235049,
-      "within_catchment": 80623,
-      "share": 0.343
+      "population": 235016,
+      "within_catchment": 79825,
+      "share": 0.34
     },
     "Oldham": {
-      "population": 242078,
-      "within_catchment": 70253,
-      "share": 0.29
+      "population": 242115,
+      "within_catchment": 68134,
+      "share": 0.281
     },
     "Bury": {
-      "population": 193859,
-      "within_catchment": 42609,
-      "share": 0.22
+      "population": 193897,
+      "within_catchment": 44744,
+      "share": 0.231
     },
     "Salford": {
-      "population": 269927,
-      "within_catchment": 44432,
-      "share": 0.165
+      "population": 269933,
+      "within_catchment": 43884,
+      "share": 0.163
     },
     "Tameside": {
-      "population": 231073,
-      "within_catchment": 36132,
-      "share": 0.156
+      "population": 231105,
+      "within_catchment": 36468,
+      "share": 0.158
     },
     "Rochdale": {
-      "population": 223764,
-      "within_catchment": 31766,
-      "share": 0.142
+      "population": 223773,
+      "within_catchment": 34671,
+      "share": 0.155
     },
     "Stockport": {
-      "population": 294770,
-      "within_catchment": 2212,
-      "share": 0.008
+      "population": 294743,
+      "within_catchment": 2609,
+      "share": 0.009
     },
     "Bolton": {
-      "population": 295957,
+      "population": 295971,
       "within_catchment": 0,
       "share": 0.0
     },
     "Wigan": {
-      "population": 329323,
+      "population": 329317,
       "within_catchment": 0,
       "share": 0.0
     }

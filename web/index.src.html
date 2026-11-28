@@ -71,7 +71,7 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
   <aside>
     <header>
       <h1>Metrolink и плотность населения Большого Манчестера</h1>
-      <p class="sub">Все 99 остановок и 9 маршрутов лёгкого метро, наложенные на плотность населения по переписи 2021 года (1&nbsp;702 района LSOA, 10 боро).</p>
+      <p class="sub">Все 99 остановок и 9 маршрутов лёгкого метро, наложенные на плотность населения по переписи 2021 года на уровне Output Areas: 8&nbsp;966 участков примерно по 300 жителей, 10 боро.</p>
     </header>
 
     <section>
@@ -103,7 +103,7 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
       <table id="boro"></table>
     </section>
 
-    <p class="note">Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006; границы LSOA 2021 (сильно обобщённые, BSC) — ONS. Охват посчитан по доле площади LSOA внутри 800-метровых кругов вокруг остановок, поэтому это оценка.</p>
+    <p class="note">Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006, уровень Output Area; границы OA 2021 (обобщение 20 м, BGC) — ONS. Охват посчитан по доле площади каждого OA внутри 800-метровых кругов вокруг остановок; проверка по центроидам OA даёт почти то же число.</p>
   </aside>
   <div id="map" role="region" aria-label="Карта"></div>
 </div>
@@ -111,9 +111,9 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const STATS = /*STATS*/;
-const BINS = [0,1000,2500,4000,5500,7000,9000,12000];
-const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#91003f"];
-const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf"];
+const BINS = [0,1000,2500,4000,5500,7500,10000,15000,25000];
+const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#980043","#67001f"];
+const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf","#ffd6e6"];
 const fmt = n => n.toLocaleString("ru-RU");
 const isDark = () => {
   const t = document.documentElement.getAttribute("data-theme");
@@ -153,7 +153,7 @@ map.createPane("stops"); map.getPane("stops").style.zIndex = 460;
 const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
 const get = p => fetch(p).then(r => r.json());
 Promise.all([
-  get("data/gm_lsoa_density.geojson"), get("data/metrolink_lines.geojson"),
+  get("data/gm_oa_density.geojson"), get("data/metrolink_lines.geojson"),
   get("data/metrolink_stops.geojson"), get("data/catchment_800m.geojson"),
 ]).then(([lsoa, lines, stops, catchment]) => {
   const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
@@ -161,7 +161,7 @@ Promise.all([
   const dens = L.geoJSON(lsoa, { style: densStyle,
     onEachFeature: (f, l) => l.bindTooltip(() => {
       const p = f.properties;
-      return `<b>${p.LSOA21NM}</b><br>${fmt(Math.round(p.density_per_km2))} чел/км²<br>${fmt(p.population)} жителей` +
+      return `<b>${p.OA21CD}</b> · ${p.LSOA21NM}<br>${fmt(Math.round(p.density_per_km2))} чел/км²<br>${fmt(p.population)} жителей` +
         (p.share_in_catchment > 0 ? `<br>${Math.round(p.share_in_catchment * 100)}% площади в 800 м от остановки` : "");
     }, { sticky: true }) }).addTo(map);
 
