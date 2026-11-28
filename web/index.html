@@ -50,6 +50,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing
 .swd{width:22px;height:0;border-top:2px dashed var(--catch);flex:none}
 .lines label{font-size:13px}
 .layers .sub2{margin:8px 0 2px;color:var(--muted);font-size:12px}
+.grp{border:0;margin:0;padding:0;min-width:0}
+.grp + .grp{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.gh{font-family:var(--font-display);font-weight:700;font-size:14px}
+.kids{padding-left:23px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;margin:0 6px 0 6px}
 .dot.jobs{background:color-mix(in srgb,var(--jobs) 35%,transparent);border:1.5px solid var(--jobs)}
 .dot.sm{width:7px;height:7px;margin:0 7.5px;background:var(--retail);border:1px solid var(--retail-edge)}
@@ -64,6 +68,8 @@ th:first-child{text-align:left}
 .cap p{margin:0 0 8px;line-height:1.45}
 .cap td:first-child{padding-right:8px}
 .cap td.n{padding-left:10px}
+.wleg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:0 0 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.wleg i{display:block;width:34px;border-radius:9px;background:color-mix(in srgb,var(--cap) 45%,var(--panel))}
 .ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
 .ramp i{flex:1}
 .ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:3px}
@@ -111,20 +117,33 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
       <label><input type="radio" name="base" id="b-pop" checked> Плотность населения</label>
       <label><input type="radio" name="base" id="b-jobs"> Плотность рабочих мест</label>
       <label><input type="radio" name="base" id="b-none"> Без фона</label>
-      <p class="sub2">Поверх</p>
-      <label><input type="checkbox" id="l-jobs"><span class="dot jobs"></span> Рабочие места (кружки, районы от 500)</label>
-      <label><input type="checkbox" id="l-ret-areas" checked><span class="area"></span> Торговые зоны и ритейл-парки ≥ 2 га</label>
-      <label><input type="checkbox" id="l-malls" checked><span class="dia"></span> Торговые центры и универмаги</label>
-      <label><input type="checkbox" id="l-super" checked><span class="dot sm"></span> Супермаркеты</label>
-      <label><input type="checkbox" id="l-cap"><span class="capsw"></span> Провозная способность (ширина = трамваев/ч в час пик)</label>
-      <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> Зона 800 м от остановок</label>
-      <label><input type="checkbox" id="l-stops" checked> Остановки</label>
-      <label><input type="checkbox" id="l-labels" checked> Названия остановок</label>
     </section>
 
-    <section class="layers lines">
-      <h2>Маршруты</h2>
-      <div id="line-list"></div>
+    <section class="layers">
+      <fieldset class="grp">
+        <label class="gh"><input type="checkbox" class="master" checked> Metrolink</label>
+        <div class="kids">
+          <div id="line-list" class="lines"></div>
+          <label><input type="checkbox" id="l-stops" checked> Остановки</label>
+          <label><input type="checkbox" id="l-labels" checked> Названия остановок</label>
+          <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> Зона 800 м от остановок</label>
+          <label><input type="checkbox" id="l-cap"><span class="capsw"></span> Провозная способность (ширина = пасс./ч в час пик)</label>
+        </div>
+      </fieldset>
+      <fieldset class="grp">
+        <label class="gh"><input type="checkbox" class="master" checked> Торговля</label>
+        <div class="kids">
+          <label><input type="checkbox" id="l-ret-areas" checked><span class="area"></span> Торговые зоны и ритейл-парки ≥ 2 га</label>
+          <label><input type="checkbox" id="l-malls" checked><span class="dia"></span> Торговые центры и универмаги</label>
+          <label><input type="checkbox" id="l-super" checked><span class="dot sm"></span> Супермаркеты</label>
+        </div>
+      </fieldset>
+      <fieldset class="grp">
+        <label class="gh"><input type="checkbox" class="master"> Рабочие места</label>
+        <div class="kids">
+          <label><input type="checkbox" id="l-jobs"><span class="dot jobs"></span> Кружки по районам (от 500 мест)</label>
+        </div>
+      </fieldset>
     </section>
 
     <section>
@@ -141,6 +160,7 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
     <section class="cap">
       <h2>Провозная способность</h2>
       <p id="cap-text"></p>
+      <div class="wleg" id="cap-legend"></div>
       <table id="cap-top"></table>
     </section>
 
@@ -171,6 +191,9 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const binIn = (bins, d) => { let i = 0; while (i < bins.length - 1 && d >= bins[i + 1]) i++; return i; };
 const binOf = d => binIn(BINS, d);
 const RET = STATS.retail, J = STATS.jobs;
+// capacity in passengers: trams × M5000 capacity; single units .. double units
+const paxRange = tph => `${fmt(tph * CAP.tram_capacity)}–${fmt(2 * tph * CAP.tram_capacity)}`;
+const capWeight = paxPerHour => 8 + paxPerHour * 0.0044;  // line width in px from passengers/h (single units)
 const KIND_NAME = { mall: "Торговый центр", department_store: "Универмаг", supermarket: "Супермаркет" };
 
 // ---- panel ----
@@ -196,12 +219,15 @@ document.getElementById("boro").innerHTML = `<tr><th>Боро</th><th>жител
 
 document.getElementById("cap-text").textContent =
   `По расписанию на ${CAP.weekday === "tuesday" ? "вторник" : CAP.weekday} ${CAP.date.slice(6)}.${CAP.date.slice(4, 6)}.${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} рейсов. ` +
-  `На внешних участках 4 трамвая в час в каждую сторону, то есть ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} пасс./ч. ` +
-  `Самый загруженный участок — ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} трамвая/ч.`;
+  `Провозная способность в час пик ${CAP.am_peak_hour}, в одну сторону: на внешних участках ${paxRange(4)} пасс./ч, ` +
+  `на участке ${CAP.busiest[0].a} – ${CAP.busiest[0].b} ${paxRange(CAP.busiest[0].tph)} пасс./ч. ` +
+  `Меньшее число — все рейсы одиночными составами (${CAP.tram_capacity} мест), большее — все сдвоенными.`;
+document.getElementById("cap-legend").innerHTML = [4, 8, 20, 32].map(t =>
+  `<i style="height:${capWeight(t * CAP.tram_capacity)}px"></i><span>${paxRange(t)} пасс./ч</span>`).join("");
 const seen = new Set();
-document.getElementById("cap-top").innerHTML = `<tr><th>Перегон</th><th>трам./ч</th><th>пасс./ч</th></tr>` +
-  CAP.busiest.slice(0, 5).map(r => `<tr><td>${r.a} – ${r.b}</td><td class="n">${r.tph}</td>
-   <td class="n">${fmt(r.tph * CAP.tram_capacity)}–${fmt(2 * r.tph * CAP.tram_capacity)}</td></tr>`).join("");
+document.getElementById("cap-top").innerHTML = `<tr><th>Перегон</th><th>пасс./ч</th><th>трам./ч</th></tr>` +
+  CAP.busiest.slice(0, 5).map(r => `<tr><td>${r.a} – ${r.b}</td>
+   <td class="n">${paxRange(r.tph)}</td><td class="n">${r.tph}</td></tr>`).join("");
 
 function drawRamp() {
   const jobs = baseMode === "jobs", bins = jobs ? JBINS : BINS;
@@ -234,12 +260,12 @@ Promise.all([
   get("data/capacity_segments.geojson"),
 ]).then(([lsoa, lines, stops, catchment, jobs, shops, retailAreas, capSegs]) => {
   // scheduled capacity per segment (GTFS), drawn under the coloured lines
-  const capStyle = f => ({ color: css("--cap"), opacity: 1, weight: 8 + f.properties.tph_peak * 0.9, lineCap: "round", pane: "cap" });
+  const capStyle = f => ({ color: css("--cap"), opacity: 1, weight: capWeight(f.properties.cap_peak_single), lineCap: "round", pane: "cap" });
   const capLayer = L.geoJSON(capSegs, { pane: "cap", style: capStyle,
     onEachFeature: (f, l) => { const p = f.properties; l.bindTooltip(
-      `<b>${p.a} — ${p.b}</b><br>Час пик ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← трамваев/ч` +
-      `<br>Провозная способность: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} пасс./ч в одну сторону` +
-      `<br>Рейсов за день: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`, { sticky: true }); } });
+      `<b>${p.a} — ${p.b}</b><br>Час пик ${CAP.am_peak_hour}, пасс./ч:` +
+      `<br>→ ${paxRange(p.tph_peak_ab)} (${p.tph_peak_ab} трам.)<br>← ${paxRange(p.tph_peak_ba)} (${p.tph_peak_ba} трам.)` +
+      `<br>За день, пасс.: → ${paxRange(p.trams_day_ab)} / ← ${paxRange(p.trams_day_ba)}<br>${p.lines}`, { sticky: true }); } });
   const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
     color: css("--bg"), weight: 0.3 });
   const dens = L.geoJSON(lsoa, { style: densStyle,
@@ -324,6 +350,27 @@ Promise.all([
     e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
   bind("l-catch", catchLayer); bind("l-stops", stopLayer); bind("l-cap", capLayer);
   bind("l-jobs", jobsDots); bind("l-ret-areas", retailLayer); bind("l-malls", mallLayer); bind("l-super", superLayer);
+
+  // layer groups: the group checkbox switches every layer inside it; it shows a dash when only some are on
+  document.querySelectorAll(".grp").forEach(grp => {
+    const master = grp.querySelector(".master");
+    const kids = () => [...grp.querySelectorAll(".kids input[type=checkbox]")];
+    const sync = () => {
+      const on = kids().filter(k => k.checked).length;
+      master.checked = on > 0;
+      master.indeterminate = on > 0 && on < kids().length;
+      grp.dataset.partial = master.indeterminate ? "1" : "0";
+    };
+    master.addEventListener("change", () => {
+      if (grp.dataset.partial === "1") master.checked = true; // a partly-on group switches fully on first
+      kids().forEach(k => {
+        if (k.checked !== master.checked) { k.checked = master.checked; k.dispatchEvent(new Event("change")); }
+      });
+      sync();
+    });
+    grp.querySelector(".kids").addEventListener("change", sync);
+    sync();
+  });
   document.getElementById("l-labels").addEventListener("change", syncLabels);
 
   map.fitBounds(dens.getBounds(), { padding: [10, 10] });

@@ -25,14 +25,11 @@ EN = [
     ("</span> Зона 800 м от остановок</label>", "</span> 800 m from a stop</label>"),
     ("> Остановки</label>", "> Stops</label>"),
     ("> Названия остановок</label>", "> Stop names</label>"),
-    ("<h2>Маршруты</h2>", "<h2>Lines</h2>"),
     ('<h2 id="ramp-title">Жителей на км²</h2>', '<h2 id="ramp-title">Residents per km²</h2>'),
     ("<h2>Доля в 800 м от остановки, по боро</h2>", "<h2>Share within 800 m of a stop, by borough</h2>"),
     ('<p class="sub2">Фон</p>', '<p class="sub2">Background</p>'),
     ("> Плотность рабочих мест</label>", "> Job density</label>"),
     ("> Без фона</label>", "> None</label>"),
-    ('<p class="sub2">Поверх</p>', '<p class="sub2">Overlays</p>'),
-    ("</span> Рабочие места (кружки, районы от 500)</label>", "</span> Jobs (circles, LSOAs with 500+)</label>"),
     ("</span> Торговые зоны и ритейл-парки ≥ 2 га</label>", "</span> Retail areas and retail parks ≥ 2 ha</label>"),
     ("</span> Торговые центры и универмаги</label>", "</span> Shopping centres and department stores</label>"),
     ("</span> Супермаркеты</label>", "</span> Supermarkets</label>"),
@@ -48,18 +45,24 @@ EN = [
     ("рабочих мест<br>${fmt(p.jobs_per_km2)} на км²`", "jobs<br>${fmt(p.jobs_per_km2)} per km²`"),
     ('|| "Торговая зона"}</b><br>${f.properties.area_ha} га`', '|| "Retail area"}</b><br>${f.properties.area_ha} ha`'),
     ('"<br>в 800 м от остановки" : ""', '"<br>within 800 m of a stop" : ""'),
-    ("</span> Провозная способность (ширина = трамваев/ч в час пик)</label>", "</span> Capacity (width = trams per hour at peak)</label>"),
     ("<h2>Провозная способность</h2>", "<h2>Scheduled capacity</h2>"),
-    ("<br>Час пик ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← трамваев/ч`", "<br>Peak ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← trams/h`"),
-    ("`<br>Провозная способность: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} пасс./ч в одну сторону`", "`<br>Capacity: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} passengers/h per direction`"),
-    ("`<br>Рейсов за день: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`", "`<br>Trams per day: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`"),
-    ("""  `По расписанию на ${CAP.weekday === "tuesday" ? "вторник" : CAP.weekday} ${CAP.date.slice(6)}.${CAP.date.slice(4, 6)}.${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} рейсов. ` +
-  `На внешних участках 4 трамвая в час в каждую сторону, то есть ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} пасс./ч. ` +
-  `Самый загруженный участок — ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} трамвая/ч.`;""",
-     """  `Timetable for ${CAP.weekday[0].toUpperCase() + CAP.weekday.slice(1)} ${CAP.date.slice(6)}/${CAP.date.slice(4, 6)}/${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} trips. ` +
-  `Outer sections get 4 trams per hour each way, ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} passengers/h. ` +
-  `The busiest section is ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} trams/h.`;"""),
-    ("<tr><th>Перегон</th><th>трам./ч</th><th>пасс./ч</th></tr>", "<tr><th>Section</th><th>trams/h</th><th>pass./h</th></tr>"),
+    ("</span> Провозная способность (ширина = пасс./ч в час пик)</label>", "</span> Capacity (width = passengers/h at peak)</label>"),
+    ("""  `По расписанию на ${CAP.weekday === "tuesday" ? "вторник" : CAP.weekday} ${CAP.date.slice(6)}.${CAP.date.slice(4, 6)}.${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} рейсов. ` +""",
+     """  `Timetable for ${CAP.weekday[0].toUpperCase() + CAP.weekday.slice(1)} ${CAP.date.slice(6)}/${CAP.date.slice(4, 6)}/${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} trips. ` +"""),
+    ("""  `Провозная способность в час пик ${CAP.am_peak_hour}, в одну сторону: на внешних участках ${paxRange(4)} пасс./ч, ` +
+  `на участке ${CAP.busiest[0].a} – ${CAP.busiest[0].b} ${paxRange(CAP.busiest[0].tph)} пасс./ч. ` +
+  `Меньшее число — все рейсы одиночными составами (${CAP.tram_capacity} мест), большее — все сдвоенными.`;""",
+     """  `Peak ${CAP.am_peak_hour} capacity per direction: ${paxRange(4)} passengers/h on outer sections, ` +
+  `${paxRange(CAP.busiest[0].tph)} passengers/h on ${CAP.busiest[0].a} – ${CAP.busiest[0].b}. ` +
+  `The lower figure assumes every trip is a single tram (${CAP.tram_capacity} places), the higher one a double unit.`;"""),
+    ("<span>${paxRange(t)} пасс./ч</span>", "<span>${paxRange(t)} passengers/h</span>"),
+    ("<tr><th>Перегон</th><th>пасс./ч</th><th>трам./ч</th></tr>", "<tr><th>Section</th><th>pass./h</th><th>trams/h</th></tr>"),
+    ("<br>Час пик ${CAP.am_peak_hour}, пасс./ч:`", "<br>Peak ${CAP.am_peak_hour}, passengers/h:`"),
+    ("(${p.tph_peak_ab} трам.)<br>← ${paxRange(p.tph_peak_ba)} (${p.tph_peak_ba} трам.)`", "(${p.tph_peak_ab} trams)<br>← ${paxRange(p.tph_peak_ba)} (${p.tph_peak_ba} trams)`"),
+    ("`<br>За день, пасс.: → ${paxRange(p.trams_day_ab)} / ← ${paxRange(p.trams_day_ba)}<br>${p.lines}`", "`<br>Per day, passengers: → ${paxRange(p.trams_day_ab)} / ← ${paxRange(p.trams_day_ba)}<br>${p.lines}`"),
+    ('class="master" checked> Торговля</label>', 'class="master" checked> Retail</label>'),
+    ('class="master"> Рабочие места</label>', 'class="master"> Jobs</label>'),
+    ("</span> Кружки по районам (от 500 мест)</label>", "</span> Circles per LSOA (500+ jobs)</label>"),
     ("""Провозная способность — расписание TfGM GTFS (выгрузка 27.11.2026), обычный вторник; вместимость трамвая M5000 — 206 пассажиров (сидячие + стоячие при 4 чел/м²); расписание не указывает, идёт ли рейс одиночным или сдвоенным составом, поэтому даётся диапазон. Фактический пассажиропоток по перегонам TfGM не публикует.""",
      """Capacity: TfGM GTFS timetable (feed of 27 Nov 2026), a normal Tuesday; M5000 tram capacity 206 passengers (seated plus standing at 4 per m²). The timetable does not say whether a trip runs as a single or double unit, so a range is shown. TfGM does not publish actual passenger flows by section."""),
     ("Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006, уровень Output Area; границы OA 2021 (обобщение 20 м, BGC) — ONS. Охват посчитан по доле площади каждого OA внутри 800-метровых кругов вокруг остановок; проверка по центроидам OA даёт почти то же число. Рабочие места — ONS BRES 2024 (наёмные работники и работающие владельцы) по LSOA; внутри района считаются равномерно распределёнными, поэтому охват рабочих мест — оценка. Торговые объекты — OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 га); полнота разметки OSM неравномерна.",

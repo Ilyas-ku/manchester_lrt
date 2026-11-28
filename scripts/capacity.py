@@ -139,10 +139,12 @@ boroughs = areas.dissolve("borough")
 segb = out.to_crs(BNG).sort_values("tph_peak")
 CLS = [(0, 4, "#9ecae1"), (5, 8, "#4292c6"), (9, 16, "#08519c"), (17, 99, "#08306b")]
 TXT = {
-    "ru": dict(t="Metrolink: провозная способность по расписанию, {h}, {d}",
-               leg="{n} трам./ч = {a}–{b} пасс./ч в одну сторону", c="Центр"),
-    "en": dict(t="Metrolink scheduled capacity, {h}, {d}",
-               leg="{n} trams/h = {a}–{b} passengers/h per direction", c="City centre"),
+    "ru": dict(t="Metrolink: провозная способность, пасс./ч в одну сторону, {h}, {d}",
+               leg="{a}–{b} пасс./ч ({n} трам./ч)", c="Центр, тыс. пасс./ч (одиночные составы)",
+               lt="Одиночный / сдвоенный M5000: 206 / 412 мест"),
+    "en": dict(t="Metrolink capacity, passengers/h per direction, {h}, {d}",
+               leg="{a}–{b} passengers/h ({n} trams/h)", c="City centre, '000 passengers/h (single units)",
+               lt="Single / double M5000: 206 / 412 places"),
 }
 for lang, T in TXT.items():
     fig, ax = plt.subplots(figsize=(12, 12))
@@ -165,14 +167,14 @@ for lang, T in TXT.items():
     for _, r in segb[segb.tph_peak >= 12].iterrows():
         m = r.geometry.interpolate(0.5, normalized=True)
         if x0 < m.x < x1 and y0 < m.y < y1:
-            ins.annotate(str(r.tph_peak), (m.x, m.y), fontsize=7, fontweight="bold", color="#b30000",
+            ins.annotate(f"{r.cap_peak_single / 1000:.1f}", (m.x, m.y), fontsize=7, fontweight="bold", color="#b30000",
                          ha="center", va="center", zorder=6)
     ins.set_xlim(x0, x1); ins.set_ylim(y0, y1); ins.set_xticks([]); ins.set_yticks([]); ins.set_xlabel(""); ins.set_ylabel("")
     ins.set_title(T["c"], fontsize=8)
     h = [Line2D([0], [0], color=col, lw=1.2 + n * 0.28,
-                label=T["leg"].format(n=n, a=f"{n * TRAM_CAP:,}", b=f"{2 * n * TRAM_CAP:,}"))
+                label=T["leg"].format(n=n, a=f"{n * TRAM_CAP:,}", b=f"{2 * n * TRAM_CAP:,}").replace(",", "\u202f" if lang == "ru" else ","))
          for n, col in ((4, "#9ecae1"), (8, "#4292c6"), (12, "#08519c"), (20, "#08306b"), (32, "#08306b"))]
-    ax.legend(handles=h, loc="lower left", fontsize=8, frameon=True, title="M5000: 206 / 412", title_fontsize=8)
+    ax.legend(handles=h, loc="lower left", fontsize=8, frameon=True, title=T["lt"], title_fontsize=8)
     ax.set_axis_off(); ax.set_aspect("equal")
     ax.set_title(T["t"].format(h=stats["am_peak_hour"], d=f"{DATE[6:]}.{DATE[4:6]}.{DATE[:4]}"),
                  fontsize=15, loc="left", fontweight="bold")
