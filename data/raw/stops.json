@@ -1,0 +1,3714 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T10:04:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3911874,
+  "lat": 53.4563546,
+  "lon": -2.2846315,
+  "tags": {
+    "name": "Old Trafford",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 21651503,
+  "lat": 53.4300152,
+  "lon": -2.3116223,
+  "tags": {
+    "name": "Dane Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 21651588,
+  "lat": 53.4241481,
+  "lon": -2.3191378,
+  "tags": {
+    "name": "Sale",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 21652091,
+  "lat": 53.4170583,
+  "lon": -2.3260542,
+  "tags": {
+    "name": "Brooklands",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 25002469,
+  "lat": 53.4460408,
+  "lon": -2.3037692,
+  "tags": {
+    "name": "Stretford",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 25348035,
+  "lat": 53.4042623,
+  "lon": -2.3383549,
+  "tags": {
+    "name": "Timperley",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref:tiploc": "TIMPRLY",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 27079207,
+  "lat": 53.4428177,
+  "lon": -2.2734761,
+  "tags": {
+    "name": "Chorlton",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 27082452,
+  "lat": 53.4616978,
+  "lon": -2.2773315,
+  "tags": {
+    "name": "Trafford Bar",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 29982980,
+  "lat": 53.4512279,
+  "lon": -2.2776656,
+  "tags": {
+    "name": "Firswood",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 30687009,
+  "lat": 53.5622527,
+  "lon": -2.3209827,
+  "tags": {
+    "name": "Radcliffe",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 30877304,
+  "lat": 53.5042268,
+  "lon": -2.1837497,
+  "tags": {
+    "name": "Newton Heath and Moston",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 30877311,
+  "lat": 53.5106465,
+  "lon": -2.1628993,
+  "tags": {
+    "name": "Failsworth",
+    "name:ur": "فیلز ورتھ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 30877320,
+  "lat": 53.5267221,
+  "lon": -2.1451966,
+  "tags": {
+    "alt_name:ur": "چیڈرٹن جنوب",
+    "alt_name_2:ur": "چیڈرٹن ساؤتھ",
+    "name": "South Chadderton",
+    "name:ur": "چڈرٹن جنوب",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 30877329,
+  "lat": 53.5373767,
+  "lon": -2.1386338,
+  "tags": {
+    "name": "Freehold",
+    "name:ur": "فری ہولڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 30877347,
+  "lat": 53.5497973,
+  "lon": -2.1016309,
+  "tags": {
+    "comment": "Former railway station",
+    "name": "Derker",
+    "naptan:AtcoCode": "9100DERKER",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "DKR",
+    "start_date": "2012-12-16",
+    "tram": "yes",
+    "wikidata": "Q2449978",
+    "wikipedia": "en:Derker tram stop",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 30877359,
+  "lat": 53.5762735,
+  "lon": -2.0895774,
+  "tags": {
+    "name": "Shaw and Crompton",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-12-16",
+    "toilets:wheelchair": "no",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 32585937,
+  "lat": 53.5172029,
+  "lon": -2.2410248,
+  "tags": {
+    "name": "Crumpsall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 32585982,
+  "lat": 53.4878748,
+  "lon": -2.2415514,
+  "tags": {
+    "name": "Victoria",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 90677532,
+  "lat": 53.4806525,
+  "lon": -2.2961659,
+  "tags": {
+    "name": "Langworthy",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 90679689,
+  "lat": 53.4824402,
+  "lon": -2.3075833,
+  "tags": {
+    "name": "Weaste",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 91867915,
+  "lat": 53.5247879,
+  "lon": -2.2496488,
+  "tags": {
+    "name": "Bowker Vale",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "shelter": "yes",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 91872523,
+  "lat": 53.5332048,
+  "lon": -2.2817736,
+  "tags": {
+    "name": "Prestwich",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 91875509,
+  "lat": 53.5511282,
+  "lon": -2.2950662,
+  "tags": {
+    "name": "Whitefield",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 91898198,
+  "lat": 53.5905918,
+  "lon": -2.2974303,
+  "tags": {
+    "name": "Bury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 91904871,
+  "lat": 53.5419483,
+  "lon": -2.2861689,
+  "tags": {
+    "name": "Besses o' th' Barn",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 247394029,
+  "lat": 53.4819132,
+  "lon": -2.2389248,
+  "tags": {
+    "name": "Market Street",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 292004860,
+  "lat": 53.3873025,
+  "lon": -2.3474968,
+  "tags": {
+    "name": "Altrincham",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 308477653,
+  "lat": 53.5319250,
+  "lon": -2.2457628,
+  "tags": {
+    "name": "Middleton Road",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 308477670,
+  "lat": 53.5318644,
+  "lon": -2.2563988,
+  "tags": {
+    "name": "Lakeside",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 335600085,
+  "lat": 53.4769903,
+  "lon": -2.2304441,
+  "tags": {
+    "level": "-1",
+    "name": "Piccadilly",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 343849223,
+  "lat": 53.4819168,
+  "lon": -2.2386228,
+  "tags": {
+    "name": "Market Street",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 464303771,
+  "lat": 53.4244715,
+  "lon": -2.2360866,
+  "tags": {
+    "name": "West Didsbury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 464303828,
+  "lat": 53.4291691,
+  "lon": -2.2406433,
+  "tags": {
+    "name": "Burton Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 464303845,
+  "lat": 53.4327609,
+  "lon": -2.2493347,
+  "tags": {
+    "name": "Withington",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 915577971,
+  "lat": 53.4878262,
+  "lon": -2.2414140,
+  "tags": {
+    "name": "Victoria",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 915599258,
+  "lat": 53.5172430,
+  "lon": -2.2409941,
+  "tags": {
+    "name": "Crumpsall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 915601228,
+  "lat": 53.5249455,
+  "lon": -2.2500104,
+  "tags": {
+    "name": "Bowker Vale",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "shelter": "yes",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 915606647,
+  "lat": 53.5511607,
+  "lon": -2.2950634,
+  "tags": {
+    "name": "Whitefield",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 915609751,
+  "lat": 53.5905522,
+  "lon": -2.2972228,
+  "tags": {
+    "name": "Bury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 1049342570,
+  "lat": 53.4795368,
+  "lon": -2.1449881,
+  "tags": {
+    "name": "Droylsden",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1049342953,
+  "lat": 53.4798624,
+  "lon": -2.1550133,
+  "tags": {
+    "name": "Cemetery Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "wheelchair": "limited",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1049342977,
+  "lat": 53.4822995,
+  "lon": -2.1930162,
+  "tags": {
+    "name": "Velopark",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 1049343148,
+  "lat": 53.4828103,
+  "lon": -2.1824292,
+  "tags": {
+    "name": "Clayton Hall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 1049365637,
+  "lat": 53.4810431,
+  "lon": -2.2197957,
+  "tags": {
+    "name": "New Islington",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1057519647,
+  "lat": 53.5320232,
+  "lon": -2.2489429,
+  "tags": {
+    "name": "Depot",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 1057519824,
+  "lat": 53.5326447,
+  "lon": -2.2531162,
+  "tags": {
+    "name": "White Gate",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 1104415536,
+  "lat": 53.4145676,
+  "lon": -2.2881570,
+  "tags": {
+    "name": "Northern Moor",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1104415562,
+  "lat": 53.4077140,
+  "lon": -2.2957229,
+  "tags": {
+    "name": "Wythenshawe Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1104469538,
+  "lat": 53.4282362,
+  "lon": -2.2907367,
+  "tags": {
+    "name": "Sale Water Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1106095600,
+  "lat": 53.4033128,
+  "lon": -2.2951797,
+  "tags": {
+    "name": "Moor Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1106345362,
+  "lat": 53.4167368,
+  "lon": -2.2286129,
+  "tags": {
+    "name": "Didsbury Village",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1109754494,
+  "lat": 53.3872395,
+  "lon": -2.2562368,
+  "tags": {
+    "name": "Benchill",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 1109754603,
+  "lat": 53.3926398,
+  "lon": -2.2891984,
+  "tags": {
+    "name": "Roundthorn",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 1327603762,
+  "lat": 53.5305032,
+  "lon": -2.2672880,
+  "tags": {
+    "name": "Heaton Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q12059761",
+    "wikipedia": "en:Heaton Park tram stop",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1422150215,
+  "lat": 53.5015786,
+  "lon": -2.1990817,
+  "tags": {
+    "name": "Central Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 1422150234,
+  "lat": 53.5199526,
+  "lon": -2.1473990,
+  "tags": {
+    "name": "Hollinwood",
+    "name:ur": "ہولن وُڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1422171202,
+  "lat": 53.5010762,
+  "lon": -2.2106651,
+  "tags": {
+    "name": "Monsall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 1422221402,
+  "lat": 53.5395949,
+  "lon": -2.1174644,
+  "tags": {
+    "name": "Oldham King Street",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1481059526,
+  "lat": 53.4781850,
+  "lon": -2.1309733,
+  "tags": {
+    "name": "Audenshaw",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1481059533,
+  "lat": 53.4836517,
+  "lon": -2.1218574,
+  "tags": {
+    "name": "Ashton Moss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "November 2013",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1481059539,
+  "lat": 53.4902313,
+  "lon": -2.1097059,
+  "tags": {
+    "name": "Ashton West",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2013-2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1481059545,
+  "lat": 53.4903037,
+  "lon": -2.0980678,
+  "tags": {
+    "brand:wikidata": "Q18548",
+    "name": "Ashton-under-Lyne",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1481059675,
+  "lat": 53.4902600,
+  "lon": -2.1097106,
+  "tags": {
+    "name": "Ashton West",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2013-2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1495743227,
+  "lat": 53.4903741,
+  "lon": -2.0980780,
+  "tags": {
+    "brand:wikidata": "Q18548",
+    "name": "Ashton-under-Lyne",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 1497300776,
+  "lat": 53.4879221,
+  "lon": -2.2416642,
+  "tags": {
+    "name": "Victoria",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1611127739,
+  "lat": 53.3736970,
+  "lon": -2.2504044,
+  "tags": {
+    "name": "Peel Hall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 1612347603,
+  "lat": 53.3918381,
+  "lon": -2.2798390,
+  "tags": {
+    "name": "Martinscroft",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 1687158014,
+  "lat": 53.4852263,
+  "lon": -2.2390816,
+  "tags": {
+    "name": "Shudehill",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1766159873,
+  "lat": 53.4747074,
+  "lon": -2.2503671,
+  "tags": {
+    "name": "Deansgate-Castlefield",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "old_name": "G-Mex Metrolink Station",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1766160002,
+  "lat": 53.4748308,
+  "lon": -2.2503864,
+  "tags": {
+    "name": "Deansgate-Castlefield",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "old_name": "G-Mex Metrolink Station",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 1969392242,
+  "lat": 53.4780737,
+  "lon": -2.2430927,
+  "tags": {
+    "name": "St Peter's Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 2142698203,
+  "lat": 53.4802768,
+  "lon": -2.2369040,
+  "tags": {
+    "name": "Piccadilly Gardens",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 2148996394,
+  "lat": 53.4810640,
+  "lon": -2.2198244,
+  "tags": {
+    "name": "New Islington",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 2151678166,
+  "lat": 53.4794432,
+  "lon": -2.1446443,
+  "tags": {
+    "name": "Droylsden",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333854,
+  "lat": 53.3957665,
+  "lon": -2.3433327,
+  "tags": {
+    "name": "Navigation Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333886,
+  "lat": 53.4833053,
+  "lon": -2.2120488,
+  "tags": {
+    "name": "Holt Town",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333887,
+  "lat": 53.4853494,
+  "lon": -2.2023424,
+  "tags": {
+    "name": "Etihad Campus",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333912,
+  "lat": 53.4721415,
+  "lon": -2.2971436,
+  "tags": {
+    "name": "MediaCityUK",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333974,
+  "lat": 53.6008053,
+  "lon": -2.0946088,
+  "tags": {
+    "name": "Newhey",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333977,
+  "lat": 53.6081513,
+  "lon": -2.1121542,
+  "tags": {
+    "name": "Milnrow",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333980,
+  "lat": 53.6109436,
+  "lon": -2.1230115,
+  "tags": {
+    "name": "Kingsway Business Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2166333983,
+  "lat": 53.6133702,
+  "lon": -2.1355389,
+  "tags": {
+    "name": "Newbold",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2188640993,
+  "lat": 53.6110203,
+  "lon": -2.1543935,
+  "tags": {
+    "name": "Rochdale Railway Station",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "shelter": "yes",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 2264990347,
+  "lat": 53.4686569,
+  "lon": -2.2968176,
+  "tags": {
+    "name": "Imperial War Museum",
+    "naptan:AtcoCode": "9400ZZMAIWM1",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 2319444508,
+  "lat": 53.4121038,
+  "lon": -2.2172221,
+  "tags": {
+    "name": "East Didsbury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 2610946693,
+  "lat": 53.5423758,
+  "lon": -2.1258355,
+  "tags": {
+    "name": "Westwood",
+    "name:ur": "ویسٹ وُڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 2747530194,
+  "lat": 53.5016538,
+  "lon": -2.2266935,
+  "tags": {
+    "name": "Queens Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 3034627318,
+  "lat": 53.5320476,
+  "lon": -2.2489402,
+  "tags": {
+    "name": "Tram Museum",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 3034627319,
+  "lat": 53.5319493,
+  "lon": -2.2457605,
+  "tags": {
+    "name": "Middleton Road",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 3034627321,
+  "lat": 53.5326469,
+  "lon": -2.2531037,
+  "tags": {
+    "name": "Whitegate",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 3142743154,
+  "lat": 53.3761710,
+  "lon": -2.2574365,
+  "tags": {
+    "name": "Robinswood Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 3594103158,
+  "lat": 53.5011058,
+  "lon": -2.2106661,
+  "tags": {
+    "name": "Monsall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 3608623331,
+  "lat": 53.5016094,
+  "lon": -2.1990911,
+  "tags": {
+    "name": "Central Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 4196255715,
+  "lat": 53.5305349,
+  "lon": -2.2672873,
+  "tags": {
+    "name": "Heaton Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q12059761",
+    "wikipedia": "en:Heaton Park tram stop",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 4196267204,
+  "lat": 53.5104680,
+  "lon": -2.2353744,
+  "tags": {
+    "name": "Abraham Moss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 4196267205,
+  "lat": 53.5108737,
+  "lon": -2.2360932,
+  "tags": {
+    "name": "Abraham Moss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 4196883232,
+  "lat": 53.5332747,
+  "lon": -2.2818219,
+  "tags": {
+    "name": "Prestwich",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 4553817834,
+  "lat": 53.5402885,
+  "lon": -2.1121285,
+  "tags": {
+    "name": "Oldham Central",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 4656539536,
+  "lat": 53.4328367,
+  "lon": -2.2692454,
+  "tags": {
+    "name": "Barlow Moor Road",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 4888207666,
+  "lat": 53.4674295,
+  "lon": -2.2823970,
+  "tags": {
+    "name": "Exchange Quay",
+    "name:en": "Exchange Quay",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 4888207667,
+  "lat": 53.4679066,
+  "lon": -2.2823291,
+  "tags": {
+    "name": "Exchange Quay",
+    "name:en": "Exchange Quay",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5389424394,
+  "lat": 53.5424320,
+  "lon": -2.1034387,
+  "tags": {
+    "name": "Oldham Mumps",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 5391007421,
+  "lat": 53.6112478,
+  "lon": -2.1243796,
+  "tags": {
+    "name": "Kingsway Business Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 5391007510,
+  "lat": 53.5761711,
+  "lon": -2.0895174,
+  "tags": {
+    "name": "Shaw and Crompton",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-12-16",
+    "toilets:wheelchair": "no",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 5391007677,
+  "lat": 53.5423995,
+  "lon": -2.1034202,
+  "tags": {
+    "name": "Oldham Mumps",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 5813600214,
+  "lat": 53.4839993,
+  "lon": -2.3268300,
+  "tags": {
+    "name": "Ladywell",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813600216,
+  "lat": 53.4839702,
+  "lon": -2.3265953,
+  "tags": {
+    "name": "Ladywell",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813600863,
+  "lat": 53.4823857,
+  "lon": -2.3073913,
+  "tags": {
+    "name": "Weaste",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813600893,
+  "lat": 53.4806230,
+  "lon": -2.2961742,
+  "tags": {
+    "name": "Langworthy",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634101,
+  "lat": 53.4748038,
+  "lon": -2.2950101,
+  "tags": {
+    "name": "Broadway",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634104,
+  "lat": 53.4748282,
+  "lon": -2.2949267,
+  "tags": {
+    "name": "Broadway",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634106,
+  "lat": 53.4740285,
+  "lon": -2.2915507,
+  "tags": {
+    "name": "Harbour City",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634107,
+  "lat": 53.4743366,
+  "lon": -2.2896288,
+  "tags": {
+    "name": "Harbour City",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634117,
+  "lat": 53.4743305,
+  "lon": -2.2860028,
+  "tags": {
+    "name": "Anchorage",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813634118,
+  "lat": 53.4743194,
+  "lon": -2.2860548,
+  "tags": {
+    "name": "Anchorage",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813636479,
+  "lat": 53.4705471,
+  "lon": -2.2839647,
+  "tags": {
+    "name": "Salford Quays",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tactile_paving": "yes",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813636480,
+  "lat": 53.4700612,
+  "lon": -2.2840426,
+  "tags": {
+    "name": "Salford Quays",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tactile_paving": "yes",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813712331,
+  "lat": 53.4651584,
+  "lon": -2.2780144,
+  "tags": {
+    "name": "Pomona",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813712332,
+  "lat": 53.4652242,
+  "lon": -2.2780558,
+  "tags": {
+    "name": "Pomona",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5813712617,
+  "lat": 53.4747363,
+  "lon": -2.2503134,
+  "tags": {
+    "name": "Deansgate-Castlefield",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "old_name": "G-Mex Metrolink Station",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 5824294275,
+  "lat": 53.4615923,
+  "lon": -2.2776208,
+  "tags": {
+    "name": "Trafford Bar",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5824302573,
+  "lat": 53.4556810,
+  "lon": -2.2855315,
+  "tags": {
+    "name": "Old Trafford",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5824302617,
+  "lat": 53.4460552,
+  "lon": -2.3038072,
+  "tags": {
+    "name": "Stretford",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 5829817525,
+  "lat": 53.4512223,
+  "lon": -2.2777185,
+  "tags": {
+    "name": "Firswood",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 5829817546,
+  "lat": 53.4427998,
+  "lon": -2.2735100,
+  "tags": {
+    "name": "Chorlton",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6028408743,
+  "lat": 53.4780112,
+  "lon": -2.2433679,
+  "tags": {
+    "name": "St Peter's Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6044372850,
+  "lat": 53.4282971,
+  "lon": -2.2908046,
+  "tags": {
+    "name": "Sale Water Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6044372987,
+  "lat": 53.4328622,
+  "lon": -2.2692655,
+  "tags": {
+    "name": "Barlow Moor Road",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 6283596006,
+  "lat": 53.4167579,
+  "lon": -2.2285765,
+  "tags": {
+    "name": "Didsbury Village",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6283596067,
+  "lat": 53.4291871,
+  "lon": -2.2406146,
+  "tags": {
+    "name": "Burton Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6355362619,
+  "lat": 53.4701420,
+  "lon": -2.2675030,
+  "tags": {
+    "name": "Cornbrook",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1&2"
+  }
+},
+{
+  "type": "node",
+  "id": 6355362620,
+  "lat": 53.4700792,
+  "lon": -2.2673591,
+  "tags": {
+    "name": "Cornbrook",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1&2"
+  }
+},
+{
+  "type": "node",
+  "id": 6357045827,
+  "lat": 53.4830722,
+  "lon": -2.3344891,
+  "tags": {
+    "name": "Eccles",
+    "naptan:AtcoCode": "9400ZZMAECC",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6439595338,
+  "lat": 53.4300117,
+  "lon": -2.3116813,
+  "tags": {
+    "name": "Dane Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6513497630,
+  "lat": 53.4145511,
+  "lon": -2.2881338,
+  "tags": {
+    "name": "Northern Moor",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6513497656,
+  "lat": 53.4077168,
+  "lon": -2.2956691,
+  "tags": {
+    "name": "Wythenshawe Park",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6513497675,
+  "lat": 53.4033170,
+  "lon": -2.2951299,
+  "tags": {
+    "name": "Moor Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6513498513,
+  "lat": 53.3919047,
+  "lon": -2.2797925,
+  "tags": {
+    "name": "Martinscroft",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6513498538,
+  "lat": 53.3926519,
+  "lon": -2.2891580,
+  "tags": {
+    "name": "Roundthorn",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 6513577055,
+  "lat": 53.3872372,
+  "lon": -2.2561845,
+  "tags": {
+    "name": "Benchill",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6513577059,
+  "lat": 53.3833444,
+  "lon": -2.2562870,
+  "tags": {
+    "name": "Crossacres",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6513577063,
+  "lat": 53.3833427,
+  "lon": -2.2562402,
+  "tags": {
+    "name": "Crossacres",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6521410463,
+  "lat": 53.3767245,
+  "lon": -2.2598799,
+  "tags": {
+    "name": "Robinswood Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6521439245,
+  "lat": 53.3737171,
+  "lon": -2.2503798,
+  "tags": {
+    "name": "Peel Hall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6521439265,
+  "lat": 53.3679580,
+  "lon": -2.2524331,
+  "tags": {
+    "name": "Shadowmoss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6521439280,
+  "lat": 53.3679590,
+  "lon": -2.2524834,
+  "tags": {
+    "name": "Shadowmoss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2016",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6524144472,
+  "lat": 53.3800676,
+  "lon": -2.2637593,
+  "tags": {
+    "name": "Wythenshawe Town Centre",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6524144473,
+  "lat": 53.3800639,
+  "lon": -2.2637182,
+  "tags": {
+    "name": "Wythenshawe Town Centre",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6524147209,
+  "lat": 53.3968653,
+  "lon": -2.2926979,
+  "tags": {
+    "name": "Baguley",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6524147210,
+  "lat": 53.3968694,
+  "lon": -2.2926585,
+  "tags": {
+    "name": "Baguley",
+    "network": "Manchester Metrolink",
+    "not:network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6544881586,
+  "lat": 53.4169996,
+  "lon": -2.3261590,
+  "tags": {
+    "name": "Brooklands",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 6544881595,
+  "lat": 53.4043247,
+  "lon": -2.3383609,
+  "tags": {
+    "name": "Timperley",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref:tiploc": "TIMPRLY",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6775035658,
+  "lat": 53.5199529,
+  "lon": -2.1473524,
+  "tags": {
+    "name": "Hollinwood",
+    "name:ur": "ہولن وُڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6775068077,
+  "lat": 53.5379669,
+  "lon": -2.1374345,
+  "tags": {
+    "name": "Freehold",
+    "name:ur": "فری ہولڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6777179992,
+  "lat": 53.5395605,
+  "lon": -2.1174643,
+  "tags": {
+    "name": "Oldham King Street",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6831182610,
+  "lat": 53.4844720,
+  "lon": -2.2427592,
+  "tags": {
+    "name": "Exchange Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wikidata": "Q5419588",
+    "wikipedia": "en:Exchange Square tram stop",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6831182611,
+  "lat": 53.4844398,
+  "lon": -2.2426320,
+  "tags": {
+    "name": "Exchange Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wikidata": "Q5419588",
+    "wikipedia": "en:Exchange Square tram stop",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6981339514,
+  "lat": 53.6134343,
+  "lon": -2.1355005,
+  "tags": {
+    "name": "Newbold",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981339678,
+  "lat": 53.6110076,
+  "lon": -2.1545023,
+  "tags": {
+    "name": "Rochdale Railway Station",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "shelter": "yes",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981448565,
+  "lat": 53.6008544,
+  "lon": -2.0947222,
+  "tags": {
+    "name": "Newhey",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981474998,
+  "lat": 53.6081727,
+  "lon": -2.1121202,
+  "tags": {
+    "name": "Milnrow",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981520395,
+  "lat": 53.5761730,
+  "lon": -2.0893918,
+  "tags": {
+    "name": "Shaw and Crompton",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-12-16",
+    "toilets:wheelchair": "no",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981527612,
+  "lat": 53.5497958,
+  "lon": -2.1015862,
+  "tags": {
+    "comment": "Former railway station",
+    "name": "Derker",
+    "naptan:AtcoCode": "9100DERKER",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "DKR",
+    "start_date": "2012-12-16",
+    "tram": "yes",
+    "wikidata": "Q2449978",
+    "wikipedia": "en:Derker tram stop",
+    "zone": "3&4"
+  }
+},
+{
+  "type": "node",
+  "id": 6981550242,
+  "lat": 53.5403541,
+  "lon": -2.1121625,
+  "tags": {
+    "name": "Oldham Central",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6981594559,
+  "lat": 53.5423345,
+  "lon": -2.1257615,
+  "tags": {
+    "name": "Westwood",
+    "name:ur": "ویسٹ وُڈ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6981643525,
+  "lat": 53.5106295,
+  "lon": -2.1628621,
+  "tags": {
+    "name": "Failsworth",
+    "name:ur": "فیلز ورتھ",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6981647678,
+  "lat": 53.5267186,
+  "lon": -2.1451519,
+  "tags": {
+    "alt_name:ur": "چیڈرٹن ساؤتھ",
+    "alt_name_2:ur": "چیڈرٹن جنوب",
+    "name": "South Chadderton",
+    "name:ur": "چڈرٹن جنوب",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012-04-30",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6982583041,
+  "lat": 53.6172752,
+  "lon": -2.1554290,
+  "tags": {
+    "name": "Rochdale Town Centre",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6982583044,
+  "lat": 53.6173496,
+  "lon": -2.1554560,
+  "tags": {
+    "name": "Rochdale Town Centre",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6982904638,
+  "lat": 53.4783625,
+  "lon": -2.2431380,
+  "tags": {
+    "name": "St Peter's Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6982904640,
+  "lat": 53.4784104,
+  "lon": -2.2428840,
+  "tags": {
+    "name": "St Peter's Square",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6983122629,
+  "lat": 53.4388584,
+  "lon": -2.2656692,
+  "tags": {
+    "name": "St Werburgh's Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 6983122634,
+  "lat": 53.4388003,
+  "lon": -2.2657288,
+  "tags": {
+    "name": "St Werburgh's Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 6983157707,
+  "lat": 53.4327820,
+  "lon": -2.2493129,
+  "tags": {
+    "name": "Withington",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6983259402,
+  "lat": 53.4244773,
+  "lon": -2.2360327,
+  "tags": {
+    "name": "West Didsbury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6983272239,
+  "lat": 53.4120390,
+  "lon": -2.2172678,
+  "tags": {
+    "name": "East Didsbury",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6987057295,
+  "lat": 53.4852882,
+  "lon": -2.2391006,
+  "tags": {
+    "name": "Shudehill",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6988577649,
+  "lat": 53.3653401,
+  "lon": -2.2723279,
+  "tags": {
+    "name": "Manchester Airport",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014-11-03",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6988577653,
+  "lat": 53.3653696,
+  "lon": -2.2723346,
+  "tags": {
+    "name": "Manchester Airport",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2014-11-03",
+    "tram": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 6990093279,
+  "lat": 53.4836855,
+  "lon": -2.1219616,
+  "tags": {
+    "name": "Ashton Moss",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "November 2013",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6990118375,
+  "lat": 53.4782602,
+  "lon": -2.1309851,
+  "tags": {
+    "name": "Audenshaw",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6990192326,
+  "lat": 53.4798903,
+  "lon": -2.1550084,
+  "tags": {
+    "name": "Cemetery Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 6990217393,
+  "lat": 53.4809244,
+  "lon": -2.1652709,
+  "tags": {
+    "name": "Edge Lane",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 6990217394,
+  "lat": 53.4808576,
+  "lon": -2.1652786,
+  "tags": {
+    "name": "Edge Lane",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 6990281090,
+  "lat": 53.4827942,
+  "lon": -2.1823240,
+  "tags": {
+    "name": "Clayton Hall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6990347837,
+  "lat": 53.4822661,
+  "lon": -2.1929896,
+  "tags": {
+    "name": "Velopark",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "start_date": "2012",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6990397522,
+  "lat": 53.4854134,
+  "lon": -2.2004159,
+  "tags": {
+    "name": "Etihad Campus",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6990412302,
+  "lat": 53.4832849,
+  "lon": -2.2120261,
+  "tags": {
+    "name": "Holt Town",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 6990498400,
+  "lat": 53.4770529,
+  "lon": -2.2304062,
+  "tags": {
+    "level": "-1",
+    "name": "Piccadilly",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6990582300,
+  "lat": 53.4802654,
+  "lon": -2.2370562,
+  "tags": {
+    "name": "Piccadilly Gardens",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6993932124,
+  "lat": 53.4721716,
+  "lon": -2.2971618,
+  "tags": {
+    "name": "MediaCityUK",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7003998905,
+  "lat": 53.4241660,
+  "lon": -2.3191840,
+  "tags": {
+    "name": "Sale",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7004202540,
+  "lat": 53.3872955,
+  "lon": -2.3474535,
+  "tags": {
+    "name": "Altrincham",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 7007740768,
+  "lat": 53.5016642,
+  "lon": -2.2266422,
+  "tags": {
+    "name": "Queens Road",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7007839003,
+  "lat": 53.5172683,
+  "lon": -2.2408375,
+  "tags": {
+    "construction:public_transport": "stop_position",
+    "name": "Crumpsall",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7008092894,
+  "lat": 53.5420867,
+  "lon": -2.2860564,
+  "tags": {
+    "name": "Besses o' th' Barn",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7008341262,
+  "lat": 53.5625072,
+  "lon": -2.3210533,
+  "tags": {
+    "name": "Radcliffe",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "zone": "4"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119439,
+  "lat": 53.4679270,
+  "lon": -2.3479393,
+  "tags": {
+    "name": "The Trafford Centre",
+    "naptan:AtcoCode": "9400ZZMATRC2",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119440,
+  "lat": 53.4679877,
+  "lon": -2.3478406,
+  "tags": {
+    "name": "The Trafford Centre",
+    "naptan:AtcoCode": "9400ZZMATRC1",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119441,
+  "lat": 53.4657417,
+  "lon": -2.3420965,
+  "tags": {
+    "name": "Trafford Palazzo",
+    "naptan:AtcoCode": "9400ZZMAEVC1",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119442,
+  "lat": 53.4657672,
+  "lon": -2.3420591,
+  "tags": {
+    "name": "Trafford Palazzo",
+    "naptan:AtcoCode": "9400ZZMAEVC2",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119443,
+  "lat": 53.4681982,
+  "lon": -2.3239603,
+  "tags": {
+    "name": "Parkway",
+    "naptan:AtcoCode": "9400ZZMAPAR2",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119444,
+  "lat": 53.4682331,
+  "lon": -2.3239482,
+  "tags": {
+    "name": "Parkway",
+    "naptan:AtcoCode": "9400ZZMAPAR1",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "Transport for Greater Manchester",
+    "operator:wikidata": "Q7834921",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2&3"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119445,
+  "lat": 53.4673937,
+  "lon": -2.3091411,
+  "tags": {
+    "name": "Village",
+    "naptan:AtcoCode": "9400ZZMAVLG2",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119446,
+  "lat": 53.4674261,
+  "lon": -2.3091363,
+  "tags": {
+    "name": "Village",
+    "naptan:AtcoCode": "9400ZZMAVLG1",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119447,
+  "lat": 53.4685993,
+  "lon": -2.2968682,
+  "tags": {
+    "name": "Imperial War Museum",
+    "naptan:AtcoCode": "9400ZZMAIWM2",
+    "network": "Manchester Metrolink",
+    "operator": "Metrolink",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119448,
+  "lat": 53.4662513,
+  "lon": -2.2875404,
+  "tags": {
+    "name": "Wharfside",
+    "name:en": "Wharfside",
+    "naptan:AtcoCode": "9400ZZMAWFS1",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7315119449,
+  "lat": 53.4664210,
+  "lon": -2.2882604,
+  "tags": {
+    "name": "Wharfside",
+    "name:en": "Wharfside",
+    "naptan:AtcoCode": "9400ZZMAWFS2",
+    "network": "Manchester Metrolink",
+    "network:wikidata": "Q18548",
+    "operator": "KeolisAmey Metrolink",
+    "operator:wikidata": "Q112234319",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "zone": "2"
+  }
+}
+
+  ]
+}

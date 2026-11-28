@@ -1,0 +1,62 @@
+{
+  "stops": 99,
+  "lines": 9,
+  "gm_population_2021": 2867719,
+  "catchment_radius_m": 800,
+  "population_within_catchment": 532358,
+  "share_within_catchment": 0.186,
+  "density_inside_catchment": 4304,
+  "density_gm_overall": 2248,
+  "by_borough": {
+    "Manchester": {
+      "population": 551919,
+      "within_catchment": 224327,
+      "share": 0.406
+    },
+    "Trafford": {
+      "population": 235049,
+      "within_catchment": 80623,
+      "share": 0.343
+    },
+    "Oldham": {
+      "population": 242078,
+      "within_catchment": 70253,
+      "share": 0.29
+    },
+    "Bury": {
+      "population": 193859,
+      "within_catchment": 42609,
+      "share": 0.22
+    },
+    "Salford": {
+      "population": 269927,
+      "within_catchment": 44432,
+      "share": 0.165
+    },
+    "Tameside": {
+      "population": 231073,
+      "within_catchment": 36132,
+      "share": 0.156
+    },
+    "Rochdale": {
+      "population": 223764,
+      "within_catchment": 31766,
+      "share": 0.142
+    },
+    "Stockport": {
+      "population": 294770,
+      "within_catchment": 2212,
+      "share": 0.008
+    },
+    "Bolton": {
+      "population": 295957,
+      "within_catchment": 0,
+      "share": 0.0
+    },
+    "Wigan": {
+      "population": 329323,
+      "within_catchment": 0,
+      "share": 0.0
+    }
+  }
+}

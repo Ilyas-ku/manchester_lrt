@@ -1,0 +1,223 @@
+<title>Metrolink и плотность населения</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/*LEAFLET_CSS*/
+/* Layout: full-height map with a fixed side panel (bottom sheet on phones). */
+:root{
+  --bg:#f4f3f6; --panel:#ffffff; --fg:#1d1a24; --muted:#6b6577; --rule:#e2dfe8;
+  --land:#ebe9ef; --border:#3a3542; --accent:#8a1048; --catch:#123c7a;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
+.app{display:grid;grid-template-columns:360px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--rule);overflow-y:auto;
+  padding-block:20px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;
+  display:flex;flex-direction:column;gap:18px;min-width:0}
+#map{height:100%;background:var(--bg)}
+h1{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;line-height:1.45}
+h2{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kpi b{display:block;font-family:var(--font-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12px;line-height:1.3;display:block}
+.kpi.hl b{color:var(--accent)}
+.layers label{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;line-height:1.3}
+.layers input{accent-color:var(--accent);width:15px;height:15px;margin:0;flex:none}
+.sw{width:22px;height:5px;border-radius:3px;flex:none}
+.swd{width:22px;height:0;border-top:2px dashed var(--catch);flex:none}
+.lines label{font-size:13px}
+.ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
+.ramp i{flex:1}
+.ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td{padding:4px 0;border-bottom:1px solid var(--rule)}
+td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.bar{height:5px;background:var(--rule);border-radius:3px;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+.note a{color:inherit}
+.leaflet-container{background:var(--bg);font-family:var(--font-body)}
+.leaflet-tooltip,.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);
+  border:1px solid var(--rule);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.leaflet-tooltip{font-size:12.5px;line-height:1.4}
+.leaflet-tooltip b{font-family:var(--font-display)}
+.leaflet-bar a{background:var(--panel);color:var(--fg);border-bottom-color:var(--rule)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 80%,transparent)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--muted)}
+.stop-label{font-size:10.5px;font-weight:600;color:var(--fg);white-space:nowrap;
+  text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);pointer-events:none}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:55% 45%}
+  #map{grid-row:1}
+  aside{grid-row:2;border-right:0;border-top:1px solid var(--rule);
+    padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none!important}}
+</style>
+
+<div class="app">
+  <aside>
+    <header>
+      <h1>Metrolink и плотность населения Большого Манчестера</h1>
+      <p class="sub">Все 99 остановок и 9 маршрутов лёгкого метро, наложенные на плотность населения по переписи 2021 года (1&nbsp;702 района LSOA, 10 боро).</p>
+    </header>
+
+    <section>
+      <h2>Охват</h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="layers">
+      <h2>Слои</h2>
+      <label><input type="checkbox" id="l-dens" checked> Плотность населения</label>
+      <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> Зона 800 м от остановок</label>
+      <label><input type="checkbox" id="l-stops" checked> Остановки</label>
+      <label><input type="checkbox" id="l-labels" checked> Названия остановок</label>
+    </section>
+
+    <section class="layers lines">
+      <h2>Маршруты</h2>
+      <div id="line-list"></div>
+    </section>
+
+    <section>
+      <h2>Жителей на км²</h2>
+      <div class="ramp" id="ramp"></div>
+      <div class="ticks" id="ticks"></div>
+    </section>
+
+    <section>
+      <h2>Доля жителей в 800 м от остановки, по боро</h2>
+      <table id="boro"></table>
+    </section>
+
+    <p class="note">Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006; границы LSOA 2021 (сильно обобщённые, BSC) — ONS. Охват посчитан по доле площади LSOA внутри 800-метровых кругов вокруг остановок, поэтому это оценка.</p>
+  </aside>
+  <div id="map" role="region" aria-label="Карта"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const STATS = /*STATS*/;
+const BINS = [0,1000,2500,4000,5500,7000,9000,12000];
+const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#91003f"];
+const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf"];
+const fmt = n => n.toLocaleString("ru-RU");
+const isDark = () => {
+  const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+const ramp = () => isDark() ? RAMP_DARK : RAMP_LIGHT;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const binOf = d => { let i = 0; while (i < BINS.length - 1 && d >= BINS[i + 1]) i++; return i; };
+
+// ---- panel ----
+document.getElementById("kpis").innerHTML = [
+  [STATS.stops, "остановок"],
+  [STATS.lines, "маршрутов"],
+  [Math.round(STATS.share_within_catchment * 100) + "%", "жителей в 800 м от остановки", true],
+  [fmt(Math.round(STATS.population_within_catchment / 1000)) + " тыс.", "из " + fmt(Math.round(STATS.gm_population_2021 / 1000)) + " тыс."],
+  [fmt(STATS.density_inside_catchment), "чел/км² внутри зон 800 м"],
+  [fmt(STATS.density_gm_overall), "чел/км² в среднем по региону"],
+].map(([v, l, hl]) => `<div class="kpi${hl ? " hl" : ""}"><b>${v}</b><span>${l}</span></div>`).join("");
+
+document.getElementById("boro").innerHTML = Object.entries(STATS.by_borough).map(([b, r]) =>
+  `<tr><td>${b}<div class="bar"><i style="width:${(r.share * 100).toFixed(1)}%"></i></div></td>
+   <td class="n">${Math.round(r.share * 100)}%</td><td class="n">${fmt(Math.round(r.within_catchment / 1000))} / ${fmt(Math.round(r.population / 1000))} тыс.</td></tr>`).join("");
+
+function drawRamp() {
+  document.getElementById("ramp").innerHTML = ramp().map(c => `<i style="background:${c}"></i>`).join("");
+  document.getElementById("ticks").innerHTML = BINS.map(b => `<span>${b >= 1000 ? b / 1000 + "k" : b}</span>`).join("") + "<span>+</span>";
+}
+drawRamp();
+
+// ---- map ----
+const map = L.map("map", { preferCanvas: true, zoomSnap: 0.25, minZoom: 9, maxZoom: 16, attributionControl: true })
+  .setView([53.49, -2.25], 10.5);
+map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors · ONS Census 2021");
+map.createPane("lines"); map.getPane("lines").style.zIndex = 450;
+map.createPane("stops"); map.getPane("stops").style.zIndex = 460;
+
+const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
+const get = p => fetch(p).then(r => r.json());
+Promise.all([
+  get("data/gm_lsoa_density.geojson"), get("data/metrolink_lines.geojson"),
+  get("data/metrolink_stops.geojson"), get("data/catchment_800m.geojson"),
+]).then(([lsoa, lines, stops, catchment]) => {
+  const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
+    color: css("--bg"), weight: 0.3 });
+  const dens = L.geoJSON(lsoa, { style: densStyle,
+    onEachFeature: (f, l) => l.bindTooltip(() => {
+      const p = f.properties;
+      return `<b>${p.LSOA21NM}</b><br>${fmt(Math.round(p.density_per_km2))} чел/км²<br>${fmt(p.population)} жителей` +
+        (p.share_in_catchment > 0 ? `<br>${Math.round(p.share_in_catchment * 100)}% площади в 800 м от остановки` : "");
+    }, { sticky: true }) }).addTo(map);
+
+  const catchStyle = () => ({ color: css("--catch"), weight: 1.4, dashArray: "4 3", fill: true,
+    fillColor: css("--catch"), fillOpacity: 0.06, interactive: false });
+  const catchLayer = L.geoJSON(catchment, { style: catchStyle, interactive: false }).addTo(map);
+
+  // lines: halo + colour, one layer group per service
+  const lineList = document.getElementById("line-list");
+  const lineGroups = lines.features.map((f, i) => {
+    const halo = L.geoJSON(f, { pane: "lines", style: { color: css("--panel"), weight: 7, opacity: 0.9 }, interactive: false });
+    const core = L.geoJSON(f, { pane: "lines", style: { color: f.properties.colour, weight: 4.5 } })
+      .bindTooltip(`<b>${f.properties.line}</b>`, { sticky: true });
+    const g = L.layerGroup([halo, core]).addTo(map);
+    g._halo = halo;
+    const id = "line-" + i;
+    lineList.insertAdjacentHTML("beforeend",
+      `<label><input type="checkbox" id="${id}" checked><span class="sw" style="background:${f.properties.colour}"></span>${f.properties.line}</label>`);
+    document.getElementById(id).addEventListener("change", e => e.target.checked ? g.addTo(map) : map.removeLayer(g));
+    return g;
+  });
+
+  const stopLayer = L.geoJSON(stops, { pane: "stops",
+    pointToLayer: (f, ll) => L.circleMarker(ll, { radius: stopR(), color: css("--fg"), weight: 1.2,
+      fillColor: css("--panel"), fillOpacity: 1, pane: "stops" }),
+    onEachFeature: (f, l) => l.bindTooltip(`<b>${f.properties.name}</b><br>Зона ${f.properties.zone ?? "—"}<br>` +
+      f.properties.lines.split("; ").join("<br>")) }).addTo(map);
+
+  map.on("zoomend", () => stopLayer.setStyle({ radius: stopR() }));
+
+  const labelLayer = L.layerGroup(stops.features.map(f => L.marker([f.geometry.coordinates[1], f.geometry.coordinates[0]], {
+    pane: "stops", interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "stop-label", html: f.properties.name, iconSize: null, iconAnchor: [-7, 7] }) })));
+  const syncLabels = () => {
+    const want = document.getElementById("l-labels").checked && map.getZoom() >= 12.5;
+    want ? labelLayer.addTo(map) : map.removeLayer(labelLayer);
+  };
+  map.on("zoomend", syncLabels); syncLabels();
+
+  const bind = (id, layer) => document.getElementById(id).addEventListener("change", e =>
+    e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
+  bind("l-dens", dens); bind("l-catch", catchLayer); bind("l-stops", stopLayer);
+  document.getElementById("l-labels").addEventListener("change", syncLabels);
+
+  map.fitBounds(dens.getBounds(), { padding: [10, 10] });
+  map.setMaxBounds(dens.getBounds().pad(0.3));
+
+  // restyle when the viewer's theme changes
+  const restyle = () => {
+    drawRamp();
+    dens.setStyle(densStyle);
+    catchLayer.setStyle(catchStyle());
+    lineGroups.forEach(g => g._halo.setStyle({ color: css("--panel") }));
+    stopLayer.setStyle({ color: css("--fg"), fillColor: css("--panel") });
+  };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyle);
+  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+});
+</script>
