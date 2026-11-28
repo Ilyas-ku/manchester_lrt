@@ -214,6 +214,8 @@ map.createPane("jobs"); map.getPane("jobs").style.zIndex = 420;
 map.createPane("retail"); map.getPane("retail").style.zIndex = 430;
 map.createPane("shops"); map.getPane("shops").style.zIndex = 455;
 map.createPane("cap"); map.getPane("cap").style.zIndex = 445;
+// paths are opaque inside their own canvas; the pane fades as one surface, so overlaps never darken
+map.getPane("cap").style.opacity = 0.45;
 
 const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
 const get = p => fetch(p).then(r => r.json());
@@ -224,7 +226,7 @@ Promise.all([
   get("data/capacity_segments.geojson"),
 ]).then(([lsoa, lines, stops, catchment, jobs, shops, retailAreas, capSegs]) => {
   // scheduled capacity per segment (GTFS), drawn under the coloured lines
-  const capStyle = f => ({ color: css("--cap"), opacity: 0.45, weight: 8 + f.properties.tph_peak * 0.9, lineCap: "round", pane: "cap" });
+  const capStyle = f => ({ color: css("--cap"), opacity: 1, weight: 8 + f.properties.tph_peak * 0.9, lineCap: "round", pane: "cap" });
   const capLayer = L.geoJSON(capSegs, { pane: "cap", style: capStyle,
     onEachFeature: (f, l) => { const p = f.properties; l.bindTooltip(
       `<b>${p.a} — ${p.b}</b><br>Час пик ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← трамваев/ч` +
