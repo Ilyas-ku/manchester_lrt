@@ -1,0 +1,9 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color
+3464_15651,7778482,Blue Line,Ashton-under-Lyne - Bury,,0,,,
+3463_15649,7778482,Green Line,Altrincham - Bury,,0,,,
+3471_15657,7778482,Navy Line,Manchester Airport - Victoria,,0,,,
+3466_15655,7778482,Pink Line,East Didsbury - Rochdale Town Centre,,0,,,
+3493_15992,7778482,Pink Line,Rochdale - East Didsbury,,0,,,
+3475_15661,7778482,Purple Line,Altrincham - Etihad Campus,,0,,,
+3473_15659,7778482,Red Line,Trafford Centre - Crumpsall,,0,,,
+3465_15653,7778482,Yellow Line,Eccles - Piccadilly,,0,,,

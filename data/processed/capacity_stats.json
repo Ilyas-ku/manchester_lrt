@@ -1,0 +1,70 @@
+{
+  "source": "TfGM GTFS (feed 2026-11-27), Metrolink trips",
+  "date": "20261208",
+  "weekday": "tuesday",
+  "trips": 1365,
+  "am_peak_hour": "08:00-09:00",
+  "tram_capacity": 206,
+  "segments": 101,
+  "tph_peak_max": 32,
+  "tph_peak_median": 8.0,
+  "busiest": [
+    {
+      "a": "Cornbrook",
+      "b": "Deansgate-Castlefield",
+      "tph": 32,
+      "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"
+    },
+    {
+      "a": "Deansgate-Castlefield",
+      "b": "St Peter's Square",
+      "tph": 32,
+      "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"
+    },
+    {
+      "a": "Cornbrook",
+      "b": "Trafford Bar",
+      "tph": 20,
+      "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"
+    },
+    {
+      "a": "Piccadilly",
+      "b": "Piccadilly Gardens",
+      "tph": 16,
+      "lines": "Blue Line; Purple Line; Yellow Line"
+    },
+    {
+      "a": "Abraham Moss",
+      "b": "Queens Road",
+      "tph": 12,
+      "lines": "Blue Line; Green Line; Red Line"
+    },
+    {
+      "a": "Chorlton",
+      "b": "St Werburgh's Road",
+      "tph": 12,
+      "lines": "Navy Line; Pink Line"
+    },
+    {
+      "a": "Market Street",
+      "b": "Shudehill",
+      "tph": 12,
+      "lines": "Blue Line; Green Line; Navy Line"
+    },
+    {
+      "a": "Piccadilly Gardens",
+      "b": "St Peter's Square",
+      "tph": 12,
+      "lines": "Purple Line; Yellow Line"
+    }
+  ],
+  "by_line_trips": {
+    "Yellow Line": 315,
+    "Pink Line": 286,
+    "Blue Line": 167,
+    "Red Line": 164,
+    "Purple Line": 159,
+    "Navy Line": 155,
+    "Green Line": 119
+  }
+}

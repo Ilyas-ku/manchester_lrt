@@ -9,6 +9,7 @@ for f in (ROOT / "data/processed").glob("*.geojson"):
     shutil.copy(f, WEB / "data" / f.name)
 css = urllib.request.urlopen("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css").read().decode()
 stats = json.loads((ROOT / "data/processed/stats.json").read_text())
+cap = json.loads((ROOT / "data/processed/capacity_stats.json").read_text())
 src = (WEB / "index.src.html").read_text()
 
 # English strings: exact replacements of the Russian source text
@@ -47,6 +48,20 @@ EN = [
     ("рабочих мест<br>${fmt(p.jobs_per_km2)} на км²`", "jobs<br>${fmt(p.jobs_per_km2)} per km²`"),
     ('|| "Торговая зона"}</b><br>${f.properties.area_ha} га`', '|| "Retail area"}</b><br>${f.properties.area_ha} ha`'),
     ('"<br>в 800 м от остановки" : ""', '"<br>within 800 m of a stop" : ""'),
+    ("</span> Провозная способность (ширина = трамваев/ч в час пик)</label>", "</span> Capacity (width = trams per hour at peak)</label>"),
+    ("<h2>Провозная способность</h2>", "<h2>Scheduled capacity</h2>"),
+    ("<br>Час пик ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← трамваев/ч`", "<br>Peak ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← trams/h`"),
+    ("`<br>Провозная способность: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} пасс./ч в одну сторону`", "`<br>Capacity: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} passengers/h per direction`"),
+    ("`<br>Рейсов за день: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`", "`<br>Trams per day: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`"),
+    ("""  `По расписанию на ${CAP.weekday === "tuesday" ? "вторник" : CAP.weekday} ${CAP.date.slice(6)}.${CAP.date.slice(4, 6)}.${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} рейсов. ` +
+  `На внешних участках 4 трамвая в час в каждую сторону, то есть ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} пасс./ч. ` +
+  `Самый загруженный участок — ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} трамвая/ч.`;""",
+     """  `Timetable for ${CAP.weekday[0].toUpperCase() + CAP.weekday.slice(1)} ${CAP.date.slice(6)}/${CAP.date.slice(4, 6)}/${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} trips. ` +
+  `Outer sections get 4 trams per hour each way, ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} passengers/h. ` +
+  `The busiest section is ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} trams/h.`;"""),
+    ("<tr><th>Перегон</th><th>трам./ч</th><th>пасс./ч</th></tr>", "<tr><th>Section</th><th>trams/h</th><th>pass./h</th></tr>"),
+    ("""Провозная способность — расписание TfGM GTFS (выгрузка 27.11.2026), обычный вторник; вместимость трамвая M5000 — 206 пассажиров (сидячие + стоячие при 4 чел/м²); расписание не указывает, идёт ли рейс одиночным или сдвоенным составом, поэтому даётся диапазон. Фактический пассажиропоток по перегонам TfGM не публикует.""",
+     """Capacity: TfGM GTFS timetable (feed of 27 Nov 2026), a normal Tuesday; M5000 tram capacity 206 passengers (seated plus standing at 4 per m²). The timetable does not say whether a trip runs as a single or double unit, so a range is shown. TfGM does not publish actual passenger flows by section."""),
     ("Источники: линии и остановки — OpenStreetMap (© участники OSM, ODbL); население и плотность — ONS Census 2021, таблицы TS001/TS006, уровень Output Area; границы OA 2021 (обобщение 20 м, BGC) — ONS. Охват посчитан по доле площади каждого OA внутри 800-метровых кругов вокруг остановок; проверка по центроидам OA даёт почти то же число. Рабочие места — ONS BRES 2024 (наёмные работники и работающие владельцы) по LSOA; внутри района считаются равномерно распределёнными, поэтому охват рабочих мест — оценка. Торговые объекты — OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 га); полнота разметки OSM неравномерна.",
      "Sources: lines and stops from OpenStreetMap (© OSM contributors, ODbL); population and density from ONS Census 2021 tables TS001/TS006 at Output Area level; OA 2021 boundaries (generalised 20 m, BGC) from ONS. Coverage apportions each OA's residents by the share of its area inside 800 m circles around stops; counting OAs by centroid gives almost the same figure. Jobs: ONS BRES 2024 (employees plus working owners) by LSOA, assumed evenly spread within each LSOA, so job coverage is an estimate. Retail: OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 ha); OSM tagging completeness varies."),
     ('aria-label="Карта"', 'aria-label="Map"'),
@@ -65,7 +80,8 @@ EN = [
 
 
 def build(text, lang, artifact_name, index_name):
-    html = text.replace("/*LEAFLET_CSS*/", css).replace("/*STATS*/", json.dumps(stats, ensure_ascii=False))
+    html = (text.replace("/*LEAFLET_CSS*/", css).replace("/*STATS*/", json.dumps(stats, ensure_ascii=False))
+            .replace("/*CAP*/", json.dumps(cap, ensure_ascii=False)))
     # artifact page: body only (the artifact host adds the document skeleton)
     (WEB / artifact_name).write_text(html)
     # standalone page for GitHub Pages / any static server

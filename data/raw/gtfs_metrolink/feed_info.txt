@@ -1,0 +1,2 @@
+feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version
+TfGM,https://tfgm.com,en,20240901,20320103,F8725D45-42C5-4121-8BA7-D6A8AD8EA63C

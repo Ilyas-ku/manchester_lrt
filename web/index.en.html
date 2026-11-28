@@ -16,7 +16,7 @@
 :root{
   --bg:#f4f3f6; --panel:#ffffff; --fg:#1d1a24; --muted:#6b6577; --rule:#e2dfe8;
   --land:#ebe9ef; --border:#3a3542; --accent:#8a1048; --catch:#123c7a;
-  --jobs:#1f5fbf; --retail:#f59a23; --retail-edge:#7a3d00;
+  --jobs:#1f5fbf; --retail:#f59a23; --retail-edge:#7a3d00; --cap:#2f5fb3;
   --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -24,11 +24,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
   --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff;
-  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; color-scheme:dark}}
+  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; --cap:#9db8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
   --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff;
-  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; color-scheme:dark}
+  --jobs:#7fb2ff; --retail:#ffaa3b; --retail-edge:#2a1500; --cap:#9db8ff; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
 .app{display:grid;grid-template-columns:360px 1fr;height:100%}
@@ -60,6 +60,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing
 th{font-weight:500;color:var(--muted);font-size:11.5px;text-align:right;padding:0 0 4px}
 th:first-child{text-align:left}
 .bar.j i{background:var(--jobs)}
+.capsw{width:22px;height:9px;border-radius:5px;flex:none;background:color-mix(in srgb,var(--cap) 40%,transparent)}
+.cap p{margin:0 0 8px;line-height:1.45}
+.cap td:first-child{padding-right:8px}
+.cap td.n{padding-left:10px}
 .ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
 .ramp i{flex:1}
 .ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:3px}
@@ -112,6 +116,7 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
       <label><input type="checkbox" id="l-ret-areas" checked><span class="area"></span> Retail areas and retail parks ≥ 2 ha</label>
       <label><input type="checkbox" id="l-malls" checked><span class="dia"></span> Shopping centres and department stores</label>
       <label><input type="checkbox" id="l-super" checked><span class="dot sm"></span> Supermarkets</label>
+      <label><input type="checkbox" id="l-cap"><span class="capsw"></span> Capacity (width = trams per hour at peak)</label>
       <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> 800 m from a stop</label>
       <label><input type="checkbox" id="l-stops" checked> Stops</label>
       <label><input type="checkbox" id="l-labels" checked> Stop names</label>
@@ -133,7 +138,13 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
       <table id="boro"></table>
     </section>
 
-    <p class="note">Sources: lines and stops from OpenStreetMap (© OSM contributors, ODbL); population and density from ONS Census 2021 tables TS001/TS006 at Output Area level; OA 2021 boundaries (generalised 20 m, BGC) from ONS. Coverage apportions each OA's residents by the share of its area inside 800 m circles around stops; counting OAs by centroid gives almost the same figure. Jobs: ONS BRES 2024 (employees plus working owners) by LSOA, assumed evenly spread within each LSOA, so job coverage is an estimate. Retail: OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 ha); OSM tagging completeness varies.</p>
+    <section class="cap">
+      <h2>Scheduled capacity</h2>
+      <p id="cap-text"></p>
+      <table id="cap-top"></table>
+    </section>
+
+    <p class="note">Sources: lines and stops from OpenStreetMap (© OSM contributors, ODbL); population and density from ONS Census 2021 tables TS001/TS006 at Output Area level; OA 2021 boundaries (generalised 20 m, BGC) from ONS. Coverage apportions each OA's residents by the share of its area inside 800 m circles around stops; counting OAs by centroid gives almost the same figure. Jobs: ONS BRES 2024 (employees plus working owners) by LSOA, assumed evenly spread within each LSOA, so job coverage is an estimate. Retail: OpenStreetMap (shop=mall, department_store, supermarket; landuse=retail ≥ 2 ha); OSM tagging completeness varies. Capacity: TfGM GTFS timetable (feed of 27 Nov 2026), a normal Tuesday; M5000 tram capacity 206 passengers (seated plus standing at 4 per m²). The timetable does not say whether a trip runs as a single or double unit, so a range is shown. TfGM does not publish actual passenger flows by section.</p>
   </aside>
   <div id="map" role="region" aria-label="Map"></div>
 </div>
@@ -141,6 +152,7 @@ td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:no
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const STATS = {"stops": 99, "lines": 9, "areal_unit": "Census 2021 Output Area", "areal_units": 8966, "gm_population_2021": 2867794, "catchment_radius_m": 800, "population_within_catchment": 538737, "share_within_catchment": 0.188, "population_oa_centroid_in_catchment": 536901, "density_inside_catchment": 4355, "density_gm_overall": 2247, "by_borough": {"Manchester": {"population": 551924, "within_catchment": 228397, "share": 0.414, "jobs": 460710, "jobs_within_catchment": 312297, "jobs_share": 0.678}, "Trafford": {"population": 235016, "within_catchment": 79825, "share": 0.34, "jobs": 166450, "jobs_within_catchment": 106459, "jobs_share": 0.64}, "Oldham": {"population": 242115, "within_catchment": 68134, "share": 0.281, "jobs": 93060, "jobs_within_catchment": 35395, "jobs_share": 0.38}, "Bury": {"population": 193897, "within_catchment": 44744, "share": 0.231, "jobs": 75470, "jobs_within_catchment": 23278, "jobs_share": 0.308}, "Salford": {"population": 269933, "within_catchment": 43884, "share": 0.163, "jobs": 174750, "jobs_within_catchment": 83812, "jobs_share": 0.48}, "Tameside": {"population": 231105, "within_catchment": 36468, "share": 0.158, "jobs": 71190, "jobs_within_catchment": 16472, "jobs_share": 0.231}, "Rochdale": {"population": 223773, "within_catchment": 34671, "share": 0.155, "jobs": 88505, "jobs_within_catchment": 22607, "jobs_share": 0.255}, "Stockport": {"population": 294743, "within_catchment": 2609, "share": 0.009, "jobs": 138955, "jobs_within_catchment": 2134, "jobs_share": 0.015}, "Bolton": {"population": 295971, "within_catchment": 0, "share": 0.0, "jobs": 119245, "jobs_within_catchment": 0, "jobs_share": 0.0}, "Wigan": {"population": 329317, "within_catchment": 0, "share": 0.0, "jobs": 111045, "jobs_within_catchment": 0, "jobs_share": 0.0}}, "jobs": {"source": "BRES 2024, employment (employees + working owners), LSOA 2021", "total": 1499380, "within_catchment": 602457, "share_within_catchment": 0.402}, "retail": {"source": "OpenStreetMap", "retail_area_min_ha": 2, "counts": {"mall": 38, "department_store": 39, "supermarket": 430, "retail_areas": 163}, "share_within_catchment": {"mall": 0.5, "department_store": 0.59, "supermarket": 0.288, "retail_areas": 0.374}}};
+const CAP = {"source": "TfGM GTFS (feed 2026-11-27), Metrolink trips", "date": "20261208", "weekday": "tuesday", "trips": 1365, "am_peak_hour": "08:00-09:00", "tram_capacity": 206, "segments": 101, "tph_peak_max": 32, "tph_peak_median": 8.0, "busiest": [{"a": "Cornbrook", "b": "Deansgate-Castlefield", "tph": 32, "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"}, {"a": "Deansgate-Castlefield", "b": "St Peter's Square", "tph": 32, "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"}, {"a": "Cornbrook", "b": "Trafford Bar", "tph": 20, "lines": "Green Line; Navy Line; Pink Line; Purple Line; Red Line; Yellow Line"}, {"a": "Piccadilly", "b": "Piccadilly Gardens", "tph": 16, "lines": "Blue Line; Purple Line; Yellow Line"}, {"a": "Abraham Moss", "b": "Queens Road", "tph": 12, "lines": "Blue Line; Green Line; Red Line"}, {"a": "Chorlton", "b": "St Werburgh's Road", "tph": 12, "lines": "Navy Line; Pink Line"}, {"a": "Market Street", "b": "Shudehill", "tph": 12, "lines": "Blue Line; Green Line; Navy Line"}, {"a": "Piccadilly Gardens", "b": "St Peter's Square", "tph": 12, "lines": "Purple Line; Yellow Line"}], "by_line_trips": {"Yellow Line": 315, "Pink Line": 286, "Blue Line": 167, "Red Line": 164, "Purple Line": 159, "Navy Line": 155, "Green Line": 119}};
 const BINS = [0,1000,2500,4000,5500,7500,10000,15000,25000];
 const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#980043","#67001f"];
 const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf","#ffd6e6"];
@@ -182,6 +194,15 @@ document.getElementById("boro").innerHTML = `<tr><th>Borough</th><th>residents</
    <div class="bar j"><i style="width:${(r.jobs_share * 100).toFixed(1)}%"></i></div></td>
    <td class="n">${Math.round(r.share * 100)}%</td><td class="n">${Math.round(r.jobs_share * 100)}%</td></tr>`).join("");
 
+document.getElementById("cap-text").textContent =
+  `Timetable for ${CAP.weekday[0].toUpperCase() + CAP.weekday.slice(1)} ${CAP.date.slice(6)}/${CAP.date.slice(4, 6)}/${CAP.date.slice(0, 4)}: ${fmt(CAP.trips)} trips. ` +
+  `Outer sections get 4 trams per hour each way, ${fmt(4 * CAP.tram_capacity)}–${fmt(8 * CAP.tram_capacity)} passengers/h. ` +
+  `The busiest section is ${CAP.busiest[0].a} – ${CAP.busiest[0].b}, ${CAP.busiest[0].tph} trams/h.`;
+const seen = new Set();
+document.getElementById("cap-top").innerHTML = `<tr><th>Section</th><th>trams/h</th><th>pass./h</th></tr>` +
+  CAP.busiest.slice(0, 5).map(r => `<tr><td>${r.a} – ${r.b}</td><td class="n">${r.tph}</td>
+   <td class="n">${fmt(r.tph * CAP.tram_capacity)}–${fmt(2 * r.tph * CAP.tram_capacity)}</td></tr>`).join("");
+
 function drawRamp() {
   const jobs = baseMode === "jobs", bins = jobs ? JBINS : BINS;
   document.getElementById("ramp-title").textContent = jobs ? "Jobs per km²" : "Residents per km²";
@@ -200,6 +221,7 @@ map.createPane("stops"); map.getPane("stops").style.zIndex = 460;
 map.createPane("jobs"); map.getPane("jobs").style.zIndex = 420;
 map.createPane("retail"); map.getPane("retail").style.zIndex = 430;
 map.createPane("shops"); map.getPane("shops").style.zIndex = 455;
+map.createPane("cap"); map.getPane("cap").style.zIndex = 445;
 
 const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
 const get = p => fetch(p).then(r => r.json());
@@ -207,7 +229,15 @@ Promise.all([
   get("data/gm_oa_density.geojson"), get("data/metrolink_lines.geojson"),
   get("data/metrolink_stops.geojson"), get("data/catchment_800m.geojson"),
   get("data/gm_lsoa_jobs.geojson"), get("data/retail_points.geojson"), get("data/retail_areas.geojson"),
-]).then(([lsoa, lines, stops, catchment, jobs, shops, retailAreas]) => {
+  get("data/capacity_segments.geojson"),
+]).then(([lsoa, lines, stops, catchment, jobs, shops, retailAreas, capSegs]) => {
+  // scheduled capacity per segment (GTFS), drawn under the coloured lines
+  const capStyle = f => ({ color: css("--cap"), opacity: 0.45, weight: 8 + f.properties.tph_peak * 0.9, lineCap: "round", pane: "cap" });
+  const capLayer = L.geoJSON(capSegs, { pane: "cap", style: capStyle,
+    onEachFeature: (f, l) => { const p = f.properties; l.bindTooltip(
+      `<b>${p.a} — ${p.b}</b><br>Peak ${CAP.am_peak_hour}: ${p.tph_peak_ab} → / ${p.tph_peak_ba} ← trams/h` +
+      `<br>Capacity: ${fmt(p.cap_peak_single)}–${fmt(p.cap_peak_double)} passengers/h per direction` +
+      `<br>Trams per day: ${p.trams_day_ab} → / ${p.trams_day_ba} ←<br>${p.lines}`, { sticky: true }); } });
   const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
     color: css("--bg"), weight: 0.3 });
   const dens = L.geoJSON(lsoa, { style: densStyle,
@@ -290,7 +320,7 @@ Promise.all([
 
   const bind = (id, layer) => document.getElementById(id).addEventListener("change", e =>
     e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
-  bind("l-catch", catchLayer); bind("l-stops", stopLayer);
+  bind("l-catch", catchLayer); bind("l-stops", stopLayer); bind("l-cap", capLayer);
   bind("l-jobs", jobsDots); bind("l-ret-areas", retailLayer); bind("l-malls", mallLayer); bind("l-super", superLayer);
   document.getElementById("l-labels").addEventListener("change", syncLabels);
 
@@ -306,6 +336,7 @@ Promise.all([
     retailLayer.setStyle(retailStyle());
     superLayer.eachLayer(l => l.setStyle(superStyle()));
     catchLayer.setStyle(catchStyle());
+    capLayer.setStyle(capStyle);
     lineGroups.forEach(g => g._halo.setStyle({ color: css("--panel") }));
     stopLayer.setStyle({ color: css("--fg"), fillColor: css("--panel") });
   };
