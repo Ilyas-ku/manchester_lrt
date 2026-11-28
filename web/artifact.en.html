@@ -59,7 +59,8 @@ th:first-child{text-align:left}
 .capsw{width:22px;height:9px;border-radius:5px;flex:none;background:color-mix(in srgb,var(--cap) 40%,transparent)}
 .cap p{margin:0 0 8px;line-height:1.45}
 .cap td:first-child{padding-right:8px}
-.cap td.n{padding-left:10px}
+.cap td.n,.cap th + th{padding-left:10px}
+.cap th{white-space:nowrap}
 .wleg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:0 0 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .wleg i{display:block;width:34px;border-radius:9px;background:color-mix(in srgb,var(--cap) 45%,var(--panel))}
 .ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
