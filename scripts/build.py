@@ -163,62 +163,86 @@ def legend_lines(ax):
     ax.legend(handles=h, loc="lower left", fontsize=8, frameon=True, title="Metrolink", title_fontsize=9)
 
 
-def density_legend(fig, ax):
+TEXT = {
+    "ru": {
+        "dens_label": "жителей на км² (перепись 2021, Output Areas)",
+        "centre": "Центр (Manchester / Salford)",
+        "t1": "Manchester Metrolink — {stops} остановок, {lines} маршрутов",
+        "t2": "Большой Манчестер — плотность населения (Census 2021, Output Areas)",
+        "t3": "Плотность населения + Metrolink (пунктир — {r} м от остановок: {share}% жителей)",
+    },
+    "en": {
+        "dens_label": "residents per km² (Census 2021, Output Areas)",
+        "centre": "City centre (Manchester / Salford)",
+        "t1": "Manchester Metrolink — {stops} stops, {lines} lines",
+        "t2": "Greater Manchester — population density (Census 2021, Output Areas)",
+        "t3": "Population density + Metrolink (dashed: {r} m from a stop, {share}% of residents)",
+    },
+}
+
+
+def density_legend(fig, ax, label):
     import matplotlib as mpl
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, shrink=0.45, pad=0.01,
-                      ticks=BINS[1:-1], spacing="uniform", label="жителей на км² (перепись 2021, Output Areas)")
+                      ticks=BINS[1:-1], spacing="uniform", label=label)
     cb.ax.tick_params(labelsize=8)
 
 
-# 1. network only
-fig, ax = plt.subplots(figsize=(12, 12))
-boroughs.plot(ax=ax, color="#f2f2f0", edgecolor="#999", linewidth=0.8)
-for b, r in boroughs.iterrows():
-    c = r.geometry.representative_point()
-    ax.annotate(b, (c.x, c.y), ha="center", fontsize=9, color="#777", zorder=2)
-draw_net(ax)
-# city-centre window shown as an inset
-cx0, cx1, cy0, cy1 = 379500, 389000, 393500, 400500
-def in_box(g): return cx0 <= g.x <= cx1 and cy0 <= g.y <= cy1
-for _, s in stops_bng.iterrows():
-    if not in_box(s.geometry):
-        ax.annotate(s["name"], (s.geometry.x, s.geometry.y), xytext=(4, 2), textcoords="offset points",
-                    fontsize=5.5, color="#222", zorder=6)
-ax.add_patch(plt.Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#333", lw=0.8, ls="--", zorder=7))
-ins = ax.inset_axes([0.66, 0.0, 0.40, 0.33])
-boroughs.plot(ax=ins, color="#f2f2f0", edgecolor="#999", linewidth=0.8)
-draw_net(ins, step=28, lw=2.0, ms=26)
-for _, s in stops_bng[stops_bng.geometry.apply(in_box)].iterrows():
-    ins.annotate(s["name"], (s.geometry.x, s.geometry.y), xytext=(4, 3), textcoords="offset points",
-                 fontsize=5.5, color="#111", zorder=6)
-ins.set_xlim(cx0, cx1); ins.set_ylim(cy0, cy1); ins.set_xticks([]); ins.set_yticks([]); ins.set_xlabel(""); ins.set_ylabel("")
-ins.set_title("Центр (Manchester / Salford)", fontsize=8)
-legend_lines(ax)
-base(ax, f"Manchester Metrolink — {len(stops)} остановок, {len(lines)} маршрутов")
-fig.savefig(OUT / "1_metrolink_network.png", dpi=200, bbox_inches="tight")
-plt.close(fig)
+def render(T, out):
+    out.mkdir(parents=True, exist_ok=True)
+    # 1. network only
+    fig, ax = plt.subplots(figsize=(12, 12))
+    boroughs.plot(ax=ax, color="#f2f2f0", edgecolor="#999", linewidth=0.8)
+    for b, r in boroughs.iterrows():
+        c = r.geometry.representative_point()
+        ax.annotate(b, (c.x, c.y), ha="center", fontsize=9, color="#777", zorder=2)
+    draw_net(ax)
+    # city-centre window shown as an inset
+    cx0, cx1, cy0, cy1 = 379500, 389000, 393500, 400500
+    def in_box(g): return cx0 <= g.x <= cx1 and cy0 <= g.y <= cy1
+    for _, s in stops_bng.iterrows():
+        if not in_box(s.geometry):
+            ax.annotate(s["name"], (s.geometry.x, s.geometry.y), xytext=(4, 2), textcoords="offset points",
+                        fontsize=5.5, color="#222", zorder=6)
+    ax.add_patch(plt.Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#333", lw=0.8, ls="--", zorder=7))
+    ins = ax.inset_axes([0.66, 0.0, 0.40, 0.33])
+    boroughs.plot(ax=ins, color="#f2f2f0", edgecolor="#999", linewidth=0.8)
+    draw_net(ins, step=28, lw=2.0, ms=26)
+    for _, s in stops_bng[stops_bng.geometry.apply(in_box)].iterrows():
+        ins.annotate(s["name"], (s.geometry.x, s.geometry.y), xytext=(4, 3), textcoords="offset points",
+                     fontsize=5.5, color="#111", zorder=6)
+    ins.set_xlim(cx0, cx1); ins.set_ylim(cy0, cy1)
+    ins.set_xticks([]); ins.set_yticks([]); ins.set_xlabel(""); ins.set_ylabel("")
+    ins.set_title(T["centre"], fontsize=8)
+    legend_lines(ax)
+    base(ax, T["t1"].format(stops=len(stops), lines=len(lines)))
+    fig.savefig(out / "1_metrolink_network.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
 
-# 2. density only
-fig, ax = plt.subplots(figsize=(12, 12))
-areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
-boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
-density_legend(fig, ax)
-base(ax, "Большой Манчестер — плотность населения (Census 2021, Output Areas)")
-fig.savefig(OUT / "2_population_density.png", dpi=200, bbox_inches="tight")
-plt.close(fig)
+    # 2. density only
+    fig, ax = plt.subplots(figsize=(12, 12))
+    areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
+    boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
+    density_legend(fig, ax, T["dens_label"])
+    base(ax, T["t2"])
+    fig.savefig(out / "2_population_density.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
 
-# 3. combined
-fig, ax = plt.subplots(figsize=(12, 12))
-areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
-boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
-gpd.GeoSeries([catch], crs=BNG).boundary.plot(ax=ax, color="#0a2a5e", linewidth=0.9, linestyle="--", zorder=3)
-draw_net(ax)
-legend_lines(ax)
-density_legend(fig, ax)
-base(ax, f"Плотность населения + Metrolink (пунктир — {CATCH_M} м от остановок: "
-         f"{stats['share_within_catchment']*100:.0f}% жителей)")
-fig.savefig(OUT / "3_density_with_metrolink.png", dpi=200, bbox_inches="tight")
-plt.close(fig)
+    # 3. combined
+    fig, ax = plt.subplots(figsize=(12, 12))
+    areas_bng.plot(ax=ax, column="density_per_km2", cmap=cmap, norm=norm, linewidth=0.05, edgecolor="#ffffff")
+    boroughs.boundary.plot(ax=ax, color="#333", linewidth=0.7)
+    gpd.GeoSeries([catch], crs=BNG).boundary.plot(ax=ax, color="#0a2a5e", linewidth=0.9, linestyle="--", zorder=3)
+    draw_net(ax)
+    legend_lines(ax)
+    density_legend(fig, ax, T["dens_label"])
+    base(ax, T["t3"].format(r=CATCH_M, share=round(stats["share_within_catchment"] * 100)))
+    fig.savefig(out / "3_density_with_metrolink.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+render(TEXT["ru"], OUT)
+render(TEXT["en"], OUT / "en")
 
 print(json.dumps({k: v for k, v in stats.items() if k != "by_borough"}, indent=1))
 print(by_b)

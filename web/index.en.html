@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Metrolink and Population Density</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Layout: full-height map with a fixed side panel (bottom sheet on phones). */
+:root{
+  --bg:#f4f3f6; --panel:#ffffff; --fg:#1d1a24; --muted:#6b6577; --rule:#e2dfe8;
+  --land:#ebe9ef; --border:#3a3542; --accent:#8a1048; --catch:#123c7a;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121016; --panel:#1b1821; --fg:#ece9f2; --muted:#9e97ab; --rule:#2e2a36;
+  --land:#211e28; --border:#c9c3d4; --accent:#ff6fa8; --catch:#8fb8ff; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
+.app{display:grid;grid-template-columns:360px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--rule);overflow-y:auto;
+  padding-block:20px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;
+  display:flex;flex-direction:column;gap:18px;min-width:0}
+#map{height:100%;background:var(--bg)}
+h1{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;line-height:1.45}
+h2{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kpi b{display:block;font-family:var(--font-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12px;line-height:1.3;display:block}
+.kpi.hl b{color:var(--accent)}
+.layers label{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;line-height:1.3}
+.layers input{accent-color:var(--accent);width:15px;height:15px;margin:0;flex:none}
+.sw{width:22px;height:5px;border-radius:3px;flex:none}
+.swd{width:22px;height:0;border-top:2px dashed var(--catch);flex:none}
+.lines label{font-size:13px}
+.ramp{display:flex;height:12px;border-radius:2px;overflow:hidden;margin-top:4px}
+.ramp i{flex:1}
+.ticks{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td{padding:4px 0;border-bottom:1px solid var(--rule)}
+td.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.bar{height:5px;background:var(--rule);border-radius:3px;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+.note a{color:inherit}
+.leaflet-container{background:var(--bg);font-family:var(--font-body)}
+.leaflet-tooltip,.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);
+  border:1px solid var(--rule);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.leaflet-tooltip{font-size:12.5px;line-height:1.4}
+.leaflet-tooltip b{font-family:var(--font-display)}
+.leaflet-bar a{background:var(--panel);color:var(--fg);border-bottom-color:var(--rule)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 80%,transparent)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--muted)}
+.stop-label{font-size:10.5px;font-weight:600;color:var(--fg);white-space:nowrap;
+  text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);pointer-events:none}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:55% 45%}
+  #map{grid-row:1}
+  aside{grid-row:2;border-right:0;border-top:1px solid var(--rule);
+    padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){.leaflet-zoom-anim .leaflet-zoom-animated{transition:none!important}}
+</style>
+
+<div class="app">
+  <aside>
+    <header>
+      <h1>Metrolink and population density in Greater Manchester</h1>
+      <p class="sub">All 99 stops and 9 lines of the light rail network over Census 2021 population density at Output Area level: 8,966 areas of about 300 residents each, across 10 boroughs.</p>
+    </header>
+
+    <section>
+      <h2>Coverage</h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="layers">
+      <h2>Layers</h2>
+      <label><input type="checkbox" id="l-dens" checked> Population density</label>
+      <label><input type="checkbox" id="l-catch" checked><span class="swd"></span> 800 m from a stop</label>
+      <label><input type="checkbox" id="l-stops" checked> Stops</label>
+      <label><input type="checkbox" id="l-labels" checked> Stop names</label>
+    </section>
+
+    <section class="layers lines">
+      <h2>Lines</h2>
+      <div id="line-list"></div>
+    </section>
+
+    <section>
+      <h2>Residents per km²</h2>
+      <div class="ramp" id="ramp"></div>
+      <div class="ticks" id="ticks"></div>
+    </section>
+
+    <section>
+      <h2>Residents within 800 m of a stop, by borough</h2>
+      <table id="boro"></table>
+    </section>
+
+    <p class="note">Sources: lines and stops from OpenStreetMap (© OSM contributors, ODbL); population and density from ONS Census 2021 tables TS001/TS006 at Output Area level; OA 2021 boundaries (generalised 20 m, BGC) from ONS. Coverage apportions each OA's residents by the share of its area inside 800 m circles around stops; counting OAs by centroid gives almost the same figure.</p>
+  </aside>
+  <div id="map" role="region" aria-label="Map"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const STATS = {"stops": 99, "lines": 9, "areal_unit": "Census 2021 Output Area", "areal_units": 8966, "gm_population_2021": 2867794, "catchment_radius_m": 800, "population_within_catchment": 538737, "share_within_catchment": 0.188, "population_oa_centroid_in_catchment": 536901, "density_inside_catchment": 4355, "density_gm_overall": 2247, "by_borough": {"Manchester": {"population": 551924, "within_catchment": 228397, "share": 0.414}, "Trafford": {"population": 235016, "within_catchment": 79825, "share": 0.34}, "Oldham": {"population": 242115, "within_catchment": 68134, "share": 0.281}, "Bury": {"population": 193897, "within_catchment": 44744, "share": 0.231}, "Salford": {"population": 269933, "within_catchment": 43884, "share": 0.163}, "Tameside": {"population": 231105, "within_catchment": 36468, "share": 0.158}, "Rochdale": {"population": 223773, "within_catchment": 34671, "share": 0.155}, "Stockport": {"population": 294743, "within_catchment": 2609, "share": 0.009}, "Bolton": {"population": 295971, "within_catchment": 0, "share": 0.0}, "Wigan": {"population": 329317, "within_catchment": 0, "share": 0.0}}};
+const BINS = [0,1000,2500,4000,5500,7500,10000,15000,25000];
+const RAMP_LIGHT = ["#f7f4f9","#e7e1ef","#d4b9da","#c994c7","#df65b0","#e7298a","#ce1256","#980043","#67001f"];
+const RAMP_DARK  = ["#241d2b","#3b2541","#5a2b5c","#7d2f72","#a3337f","#c94487","#ea6497","#ff9fbf","#ffd6e6"];
+const fmt = n => n.toLocaleString("en-GB");
+const isDark = () => {
+  const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+const ramp = () => isDark() ? RAMP_DARK : RAMP_LIGHT;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const binOf = d => { let i = 0; while (i < BINS.length - 1 && d >= BINS[i + 1]) i++; return i; };
+
+// ---- panel ----
+document.getElementById("kpis").innerHTML = [
+  [STATS.stops, "stops"],
+  [STATS.lines, "lines"],
+  [Math.round(STATS.share_within_catchment * 100) + "%", "of residents live within 800 m of a stop", true],
+  [fmt(Math.round(STATS.population_within_catchment / 1000)) + "k", "of " + (STATS.gm_population_2021 / 1e6).toFixed(2) + " million residents"],
+  [fmt(STATS.density_inside_catchment), "residents/km² within 800 m of stops"],
+  [fmt(STATS.density_gm_overall), "residents/km² across the region"],
+].map(([v, l, hl]) => `<div class="kpi${hl ? " hl" : ""}"><b>${v}</b><span>${l}</span></div>`).join("");
+
+document.getElementById("boro").innerHTML = Object.entries(STATS.by_borough).map(([b, r]) =>
+  `<tr><td>${b}<div class="bar"><i style="width:${(r.share * 100).toFixed(1)}%"></i></div></td>
+   <td class="n">${Math.round(r.share * 100)}%</td><td class="n">${fmt(Math.round(r.within_catchment / 1000))} / ${fmt(Math.round(r.population / 1000))}k</td></tr>`).join("");
+
+function drawRamp() {
+  document.getElementById("ramp").innerHTML = ramp().map(c => `<i style="background:${c}"></i>`).join("");
+  document.getElementById("ticks").innerHTML = BINS.map(b => `<span>${b >= 1000 ? b / 1000 + "k" : b}</span>`).join("") + "<span>+</span>";
+}
+drawRamp();
+
+// ---- map ----
+const map = L.map("map", { preferCanvas: true, zoomSnap: 0.25, minZoom: 9, maxZoom: 16, attributionControl: true })
+  .setView([53.49, -2.25], 10.5);
+map.attributionControl.setPrefix(false).addAttribution("© OpenStreetMap contributors · ONS Census 2021");
+map.createPane("lines"); map.getPane("lines").style.zIndex = 450;
+map.createPane("stops"); map.getPane("stops").style.zIndex = 460;
+
+const stopR = () => { const z = map.getZoom(); return z < 11 ? 2.4 : z < 12.5 ? 3.5 : 5; };
+const get = p => fetch(p).then(r => r.json());
+Promise.all([
+  get("data/gm_oa_density.geojson"), get("data/metrolink_lines.geojson"),
+  get("data/metrolink_stops.geojson"), get("data/catchment_800m.geojson"),
+]).then(([lsoa, lines, stops, catchment]) => {
+  const densStyle = f => ({ fillColor: ramp()[binOf(f.properties.density_per_km2)], fillOpacity: 0.92,
+    color: css("--bg"), weight: 0.3 });
+  const dens = L.geoJSON(lsoa, { style: densStyle,
+    onEachFeature: (f, l) => l.bindTooltip(() => {
+      const p = f.properties;
+      return `<b>${p.OA21CD}</b> · ${p.LSOA21NM}<br>${fmt(Math.round(p.density_per_km2))} residents/km²<br>${fmt(p.population)} residents` +
+        (p.share_in_catchment > 0 ? `<br>${Math.round(p.share_in_catchment * 100)}% of area within 800 m of a stop` : "");
+    }, { sticky: true }) }).addTo(map);
+
+  const catchStyle = () => ({ color: css("--catch"), weight: 1.4, dashArray: "4 3", fill: true,
+    fillColor: css("--catch"), fillOpacity: 0.06, interactive: false });
+  const catchLayer = L.geoJSON(catchment, { style: catchStyle, interactive: false }).addTo(map);
+
+  // lines: halo + colour, one layer group per service
+  const lineList = document.getElementById("line-list");
+  const lineGroups = lines.features.map((f, i) => {
+    const halo = L.geoJSON(f, { pane: "lines", style: { color: css("--panel"), weight: 7, opacity: 0.9 }, interactive: false });
+    const core = L.geoJSON(f, { pane: "lines", style: { color: f.properties.colour, weight: 4.5 } })
+      .bindTooltip(`<b>${f.properties.line}</b>`, { sticky: true });
+    const g = L.layerGroup([halo, core]).addTo(map);
+    g._halo = halo;
+    const id = "line-" + i;
+    lineList.insertAdjacentHTML("beforeend",
+      `<label><input type="checkbox" id="${id}" checked><span class="sw" style="background:${f.properties.colour}"></span>${f.properties.line}</label>`);
+    document.getElementById(id).addEventListener("change", e => e.target.checked ? g.addTo(map) : map.removeLayer(g));
+    return g;
+  });
+
+  const stopLayer = L.geoJSON(stops, { pane: "stops",
+    pointToLayer: (f, ll) => L.circleMarker(ll, { radius: stopR(), color: css("--fg"), weight: 1.2,
+      fillColor: css("--panel"), fillOpacity: 1, pane: "stops" }),
+    onEachFeature: (f, l) => l.bindTooltip(`<b>${f.properties.name}</b><br>Zone ${f.properties.zone ?? "—"}<br>` +
+      f.properties.lines.split("; ").join("<br>")) }).addTo(map);
+
+  map.on("zoomend", () => stopLayer.setStyle({ radius: stopR() }));
+
+  const labelLayer = L.layerGroup(stops.features.map(f => L.marker([f.geometry.coordinates[1], f.geometry.coordinates[0]], {
+    pane: "stops", interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "stop-label", html: f.properties.name, iconSize: null, iconAnchor: [-7, 7] }) })));
+  const syncLabels = () => {
+    const want = document.getElementById("l-labels").checked && map.getZoom() >= 12.5;
+    want ? labelLayer.addTo(map) : map.removeLayer(labelLayer);
+  };
+  map.on("zoomend", syncLabels); syncLabels();
+
+  const bind = (id, layer) => document.getElementById(id).addEventListener("change", e =>
+    e.target.checked ? layer.addTo(map) : map.removeLayer(layer));
+  bind("l-dens", dens); bind("l-catch", catchLayer); bind("l-stops", stopLayer);
+  document.getElementById("l-labels").addEventListener("change", syncLabels);
+
+  map.fitBounds(dens.getBounds(), { padding: [10, 10] });
+  map.setMaxBounds(dens.getBounds().pad(0.3));
+
+  // restyle when the viewer's theme changes
+  const restyle = () => {
+    drawRamp();
+    dens.setStyle(densStyle);
+    catchLayer.setStyle(catchStyle());
+    lineGroups.forEach(g => g._halo.setStyle({ color: css("--panel") }));
+    stopLayer.setStyle({ color: css("--fg"), fillColor: css("--panel") });
+  };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyle);
+  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+});
+</script>
+
+</body>
+</html>

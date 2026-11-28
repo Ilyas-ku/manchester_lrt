@@ -5,6 +5,8 @@ Bury, Rochdale, Oldham, Ashton, Eccles, Trafford Centre, Altrincham, Airport, Ea
 населения по переписи 2021 года (уровень Output Area, ~300 жителей), а также их совмещение.
 
 ## Результаты
+Английские версии: `web/index.en.html`, `output/en/*.png`.
+
 - `web/index.html` — интерактивная карта (слои: плотность, маршруты, остановки, зона 800 м). Нужен статический сервер:
   `cd web && python3 -m http.server`.
 - `output/1_metrolink_network.png` — схема сети.
